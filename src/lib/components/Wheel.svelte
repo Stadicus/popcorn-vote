@@ -61,6 +61,11 @@
 	const MAX_FONT = $derived(total > 10 ? 7.5 : 9);
 	const MIN_FONT = 5.4;
 
+	// The wheel itself runs left to right. Behind a right-to-left title the neutral
+	// ellipsis would land at the beginning of the title; the trailing mark keeps it
+	// at the end.
+	const RTL_FIRST = /^\P{L}*[\u0590-\u08ff\ufb1d-\ufdff\ufe70-\ufefc]/u;
+
 	const CHAR_WIDTH = 0.62; // estimated glyph width per 1 unit of font size
 	const labelSpecs = $derived(
 		labels.map((label) => {
@@ -69,7 +74,7 @@
 			let text = label;
 			if (fits < MIN_FONT) {
 				const maxChars = Math.floor(LABEL_LENGTH / (CHAR_WIDTH * MIN_FONT));
-				text = label.slice(0, maxChars - 1).trimEnd() + '…';
+				text = label.slice(0, maxChars - 1).trimEnd() + (RTL_FIRST.test(label) ? '…\u200f' : '…');
 			}
 			return { text, fontSize };
 		})
@@ -79,7 +84,10 @@
 </script>
 
 <div class="wrap">
-	<svg viewBox="-120 -124 240 248" role="img" aria-label={t('wheel.label')}>
+	<!-- Left to right in every language: the labels are laid out along the spokes
+	     with `text-anchor="start"`, which a right-to-left page would flip towards
+	     the hub. The text inside a label still runs in its own direction. -->
+	<svg viewBox="-120 -124 240 248" direction="ltr" role="img" aria-label={t('wheel.label')}>
 		<defs>
 			<!-- A gradient per movie: rich and dark inside, lighting up towards the rim -->
 			{#each labels as _, c (c)}

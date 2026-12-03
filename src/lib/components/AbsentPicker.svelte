@@ -86,7 +86,7 @@
 					onclick={() => toggle(m.id)}
 				>
 					<PersonBadge member={m} />
-					<span class="cname">{m.name}</span>
+					<span class="cname" dir="auto">{m.name}</span>
 				</button>
 			{/each}
 		</div>
@@ -109,7 +109,8 @@
 		display: inline-flex;
 		align-items: center;
 		gap: 0.4rem;
-		padding: 0.35rem 0.7rem 0.35rem 0.4rem;
+		padding-block: 0.35rem;
+		padding-inline: 0.4rem 0.7rem;
 		border: 1px solid var(--line);
 		border-radius: 999px;
 		background: var(--card2);
