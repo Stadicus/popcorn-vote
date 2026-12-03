@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import { getI18n } from '$lib/i18n/context';
+	import { getI18n } from '#lib/i18n/context.ts';
 
 	const t = getI18n();
 

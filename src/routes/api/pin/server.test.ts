@@ -1,9 +1,9 @@
 import { describe, expect, it, vi } from 'vitest';
 import type { RequestEvent } from './$types';
-import type { AppConfig } from '$lib/server/config';
-import { hashPin } from '$lib/server/auth';
-import { createDb } from '$lib/server/db';
-import { translator } from '$lib/i18n/translate';
+import type { AppConfig } from '#lib/server/config.ts';
+import { hashPin } from '#lib/server/auth.ts';
+import { createDb } from '#lib/server/db.ts';
+import { translator } from '#lib/i18n/translate.ts';
 import { POST } from './+server';
 
 describe('POST /api/pin recovery login', () => {

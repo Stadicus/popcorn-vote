@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from 'vitest';
 import { json } from '@sveltejs/kit';
-import { translator } from '$lib/i18n/translate';
+import { translator } from '#lib/i18n/translate.ts';
 import { handled, logFailure, requestJsonObject, requirePerson, shortPath } from './api';
 import { RuleError } from './game';
 import { log } from './log';

@@ -1,8 +1,8 @@
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { handled, parseAbsent, requestJsonObject } from '$lib/server/api';
-import { currentWinner, validAbsent } from '$lib/server/game';
-import { setTonightAbsent, tonightAbsent } from '$lib/server/tonight';
+import { handled, parseAbsent, requestJsonObject } from '#lib/server/api.ts';
+import { currentWinner, validAbsent } from '#lib/server/game.ts';
+import { setTonightAbsent, tonightAbsent } from '#lib/server/tonight.ts';
 
 /**
  * Who is not here tonight, for every device at once.

@@ -1,7 +1,7 @@
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { deviceCookie } from '$lib/server/cookies';
-import { handled, requestJsonObject } from '$lib/server/api';
+import { deviceCookie } from '#lib/server/cookies.ts';
+import { handled, requestJsonObject } from '#lib/server/api.ts';
 
 export const POST: RequestHandler = ({ request, cookies, locals }) =>
 	handled(locals, async () => {

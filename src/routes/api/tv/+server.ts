@@ -1,8 +1,8 @@
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { nightStandings } from '$lib/server/game';
-import { tonightAbsent } from '$lib/server/tonight';
-import { latestEvent, winnerMovie } from '$lib/server/views';
+import { nightStandings } from '#lib/server/game.ts';
+import { tonightAbsent } from '#lib/server/tonight.ts';
+import { latestEvent, winnerMovie } from '#lib/server/views.ts';
 
 /** Data source of the TV view; polled every few seconds. */
 export const GET: RequestHandler = async ({ locals }) => {

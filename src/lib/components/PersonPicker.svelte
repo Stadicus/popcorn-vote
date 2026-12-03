@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { call } from '$lib/client/api';
-	import { getI18n } from '$lib/i18n/context';
+	import { call } from '#lib/client/api.ts';
+	import { getI18n } from '#lib/i18n/context.ts';
 	import PersonBadge from './PersonBadge.svelte';
 
 	interface Member {

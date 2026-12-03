@@ -8,7 +8,7 @@
 	// free-pick dialog both need exactly this pair, and splitting them would leave
 	// the same open-state and the same click handler copied into two places to be
 	// kept in step by hand.
-	import { getI18n } from '$lib/i18n/context';
+	import { getI18n } from '#lib/i18n/context.ts';
 	import PersonBadge from './PersonBadge.svelte';
 
 	interface Person {

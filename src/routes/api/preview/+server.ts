@@ -1,8 +1,8 @@
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { fetchPreview } from '$lib/server/tmdb';
-import { keyProblem } from '$lib/server/keys';
-import { log } from '$lib/server/log';
+import { fetchPreview } from '#lib/server/tmdb.ts';
+import { keyProblem } from '#lib/server/keys.ts';
+import { log } from '#lib/server/log.ts';
 
 export const GET: RequestHandler = async ({ url, locals }) => {
 	const tmdbId = Number(url.searchParams.get('tmdbId'));

@@ -1,5 +1,5 @@
 import crypto from 'node:crypto';
-import type { MessageKey } from '$lib/i18n/catalogues';
+import type { MessageKey } from '#lib/i18n/catalogues.ts';
 import type { AppConfig, ConfiguredKeyState } from './config';
 import { log } from './log';
 

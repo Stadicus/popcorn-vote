@@ -1,7 +1,7 @@
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { AUTH_COOKIE, cookieValue, tryPin, tryUserPin } from '$lib/server/auth';
-import { authCookie as authCookieOptions } from '$lib/server/cookies';
+import { AUTH_COOKIE, cookieValue, tryPin, tryUserPin } from '#lib/server/auth.ts';
+import { authCookie as authCookieOptions } from '#lib/server/cookies.ts';
 
 export const POST: RequestHandler = async (event) => {
 	const { request, cookies, locals } = event;

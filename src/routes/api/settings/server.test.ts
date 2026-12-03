@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { RequestEvent } from './$types';
-import { translator } from '$lib/i18n/translate';
+import { translator } from '#lib/i18n/translate.ts';
 
 const { updateSettings, loadConfig, publicSettings, requireAdmin } = vi.hoisted(() => ({
 	updateSettings: vi.fn(),
@@ -9,9 +9,9 @@ const { updateSettings, loadConfig, publicSettings, requireAdmin } = vi.hoisted(
 	requireAdmin: vi.fn()
 }));
 
-vi.mock('$lib/server/config-service', () => ({ updateSettings }));
-vi.mock('$lib/server/config', () => ({ loadConfig }));
-vi.mock('$lib/server/settings', () => ({ publicSettings, requireAdmin }));
+vi.mock('#lib/server/config-service.ts', () => ({ updateSettings }));
+vi.mock('#lib/server/config.ts', () => ({ loadConfig }));
+vi.mock('#lib/server/settings.ts', () => ({ publicSettings, requireAdmin }));
 
 import { GET, PUT } from './+server';
 

@@ -1,5 +1,5 @@
 import type { PageServerLoad } from './$types';
-import { keyProblem, keyState } from '$lib/server/keys';
+import { keyProblem, keyState } from '#lib/server/keys.ts';
 
 /**
  * Whether the movie search works at all, this is the page that breaks when the

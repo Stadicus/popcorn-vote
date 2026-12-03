@@ -1,13 +1,13 @@
 <script lang="ts">
 	import type { PageData } from './$types';
-	import { call, errorText } from '$lib/client/api';
-	import { install } from '$lib/client/install.svelte';
-	import InstallHowto from '$lib/components/InstallHowto.svelte';
-	import LanguageSwitch from '$lib/components/LanguageSwitch.svelte';
-	import Toast from '$lib/components/Toast.svelte';
-	import { getI18n } from '$lib/i18n/context';
-	import { creditSentence } from '$lib/tokentext';
-	import { APP_VERSION } from '$lib/version';
+	import { call, errorText } from '#lib/client/api.ts';
+	import { install } from '#lib/client/install.svelte.ts';
+	import InstallHowto from '#lib/components/InstallHowto.svelte';
+	import LanguageSwitch from '#lib/components/LanguageSwitch.svelte';
+	import Toast from '#lib/components/Toast.svelte';
+	import { getI18n } from '#lib/i18n/context.ts';
+	import { creditSentence } from '#lib/tokentext.ts';
+	import { APP_VERSION } from '#lib/version.ts';
 
 	type MorePageData = PageData & { dailyBuildUrl: string };
 
@@ -123,9 +123,9 @@
 	<div class="databuttons">
 		<a class="btn secondary" href="/api/export/list" download>⬇️ {t('more.exportList')}</a>
 		<a class="btn secondary" href="/api/export/archive" download>⬇️ {t('more.exportArchive')}</a>
-		<button class="btn secondary" disabled={importing} onclick={() => fileInput?.click()}
-			>⬆️ {t('more.import')}</button
-		>
+		<button class="btn secondary" disabled={importing} onclick={() => fileInput?.click()}>
+			⬆️ {t('more.import')}
+		</button>
 	</div>
 	<input
 		type="file"

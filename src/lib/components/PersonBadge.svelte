@@ -2,9 +2,9 @@
 	// A coloured circle for one person: the configured emoji, otherwise the
 	// initial. An empty circle would be nothing but colour and unattributable
 	// without a legend, so something is always in it. The rules behind that live
-	// in $lib/member, where they can be checked without a component test.
-	import { getLocale } from '$lib/i18n/context';
-	import { badgeCharacter, textColour, type Member } from '$lib/member';
+	// in #lib/member, where they can be checked without a component test.
+	import { getLocale } from '#lib/i18n/context.ts';
+	import { badgeCharacter, textColour, type Member } from '#lib/member.ts';
 
 	let {
 		member,
@@ -18,9 +18,9 @@
 	const colour = $derived(textColour(member.color));
 </script>
 
-<span class="badge {size}" style:background={member.color} style:color={colour} title={title || undefined}
-	>{character}</span
->
+<span class="badge {size}" style:background={member.color} style:color={colour} title={title || undefined}>
+	{character}
+</span>
 
 <style>
 	.badge {

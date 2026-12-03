@@ -1,10 +1,10 @@
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { handled, requirePerson } from '$lib/server/api';
-import { parseImportCsv } from '$lib/server/csv';
-import { findDuplicates, RuleError } from '$lib/server/game';
-import { fetchDetails, searchMovies } from '$lib/server/tmdb';
-import { log } from '$lib/server/log';
+import { handled, requirePerson } from '#lib/server/api.ts';
+import { parseImportCsv } from '#lib/server/csv.ts';
+import { findDuplicates, RuleError } from '#lib/server/game.ts';
+import { fetchDetails, searchMovies } from '#lib/server/tmdb.ts';
+import { log } from '#lib/server/log.ts';
 
 const MAX_ROWS = 200;
 

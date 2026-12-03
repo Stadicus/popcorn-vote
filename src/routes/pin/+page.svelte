@@ -1,7 +1,8 @@
 <script lang="ts">
+	import { onMount } from 'svelte';
 	import { goto } from '$app/navigation';
-	import LanguageSwitch from '$lib/components/LanguageSwitch.svelte';
-	import { getI18n } from '$lib/i18n/context';
+	import LanguageSwitch from '#lib/components/LanguageSwitch.svelte';
+	import { getI18n } from '#lib/i18n/context.ts';
 
 	let { data } = $props();
 
@@ -44,8 +45,19 @@
 		error = '';
 	}
 
-	function typePin(event: Event) {
-		const input = event.currentTarget as HTMLInputElement;
+	// Digits typed before the page became interactive are only in the field. The
+	// field has no `value` attribute on purpose: Svelte would reset it to the empty
+	// state on startup and lose them.
+	onMount(() => {
+		// During a lock they would only be refused, and the field is about to close.
+		if (pinInput?.value && data.waitSeconds <= 0) typePin(pinInput);
+	});
+
+	$effect(() => {
+		if (pinInput) pinInput.value = digits;
+	});
+
+	function typePin(input: HTMLInputElement) {
 		digits = input.value.replace(/\D/g, '').slice(0, 4);
 		input.value = digits;
 		error = '';
@@ -93,7 +105,7 @@
 			});
 			const body = await res.json().catch(() => ({}));
 			if (res.ok) {
-				await goto('/', { invalidateAll: true });
+				await goto('/', { refreshAll: true });
 				return;
 			}
 			error = body.error ?? t('pin.failed');
@@ -150,13 +162,12 @@
 			<input
 				class="pin-native"
 				bind:this={pinInput}
-				value={digits}
 				type="password"
 				inputmode="numeric"
 				autocomplete="current-password"
 				maxlength="4"
 				disabled={busy || wait > 0}
-				oninput={typePin}
+				oninput={(event) => typePin(event.currentTarget)}
 			/>
 		</label>
 

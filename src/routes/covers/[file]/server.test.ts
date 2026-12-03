@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, afterEach } from 'vitest';
 import fs from 'node:fs';
 import { GET } from './+server';
-import type { AppConfig } from '$lib/server/config';
+import type { AppConfig } from '#lib/server/config.ts';
 
 // The handler is called directly rather than through a request, and deliberately
 // so: the URL layer normalises `.` and `..` out of a path before SvelteKit ever

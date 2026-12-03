@@ -1,19 +1,19 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { RequestEvent } from './$types';
-import type { AppConfig } from '$lib/server/config';
-import { loadConfig } from '$lib/server/config';
-import { saveInitialSetup } from '$lib/server/config-service';
-import { createDb, metaSet } from '$lib/server/db';
-import { ensureBalances } from '$lib/server/game';
-import { translator } from '$lib/i18n/translate';
+import type { AppConfig } from '#lib/server/config.ts';
+import { loadConfig } from '#lib/server/config.ts';
+import { saveInitialSetup } from '#lib/server/config-service.ts';
+import { createDb, metaSet } from '#lib/server/db.ts';
+import { ensureBalances } from '#lib/server/game.ts';
+import { translator } from '#lib/i18n/translate.ts';
 import { POST } from './+server';
 
-vi.mock('$lib/server/config', () => ({ loadConfig: vi.fn() }));
-vi.mock('$lib/server/config-service', () => ({ saveInitialSetup: vi.fn() }));
-vi.mock('$lib/server/game', () => ({ ensureBalances: vi.fn() }));
-vi.mock('$lib/server/demo', () => ({ seedDemoMovies: vi.fn(() => Promise.resolve()) }));
-vi.mock('$lib/server/auth', () => ({ AUTH_COOKIE: 'pv_auth', cookieValue: vi.fn(() => 'auth-cookie') }));
-vi.mock('$lib/server/cookies', () => ({ authCookie: vi.fn(() => ({ path: '/' })) }));
+vi.mock('#lib/server/config.ts', () => ({ loadConfig: vi.fn() }));
+vi.mock('#lib/server/config-service.ts', () => ({ saveInitialSetup: vi.fn() }));
+vi.mock('#lib/server/game.ts', () => ({ ensureBalances: vi.fn() }));
+vi.mock('#lib/server/demo.ts', () => ({ seedDemoMovies: vi.fn(() => Promise.resolve()) }));
+vi.mock('#lib/server/auth.ts', () => ({ AUTH_COOKIE: 'pv_auth', cookieValue: vi.fn(() => 'auth-cookie') }));
+vi.mock('#lib/server/cookies.ts', () => ({ authCookie: vi.fn(() => ({ path: '/' })) }));
 
 const currentConfig = {
 	pin: '',

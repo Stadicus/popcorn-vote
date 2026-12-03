@@ -1,7 +1,7 @@
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { handled, requestJsonObject, requirePerson } from '$lib/server/api';
-import { deleteMovie, setProposer } from '$lib/server/game';
+import { handled, requestJsonObject, requirePerson } from '#lib/server/api.ts';
+import { deleteMovie, setProposer } from '#lib/server/game.ts';
 
 /**
  * Fields kept jointly, anyone may edit these: "where to find it" and who wanted

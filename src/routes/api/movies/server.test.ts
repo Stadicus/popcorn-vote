@@ -1,13 +1,13 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { RequestEvent } from './$types';
-import { createDb, type DB } from '$lib/server/db';
-import { translator } from '$lib/i18n/translate';
+import { createDb, type DB } from '#lib/server/db.ts';
+import { translator } from '#lib/i18n/translate.ts';
 
 const { fetchDetails, keyProblem } = vi.hoisted(() => ({ fetchDetails: vi.fn(), keyProblem: vi.fn() }));
 
-vi.mock('$lib/server/tmdb', () => ({ fetchDetails }));
-vi.mock('$lib/server/keys', () => ({ keyProblem }));
-vi.mock('$lib/server/log', () => ({ log: { error: vi.fn() } }));
+vi.mock('#lib/server/tmdb.ts', () => ({ fetchDetails }));
+vi.mock('#lib/server/keys.ts', () => ({ keyProblem }));
+vi.mock('#lib/server/log.ts', () => ({ log: { error: vi.fn() } }));
 
 import { GET, POST } from './+server';
 

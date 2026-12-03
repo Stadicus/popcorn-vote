@@ -3,13 +3,13 @@
 	import { onMount } from 'svelte';
 	import { beforeNavigate } from '$app/navigation';
 	import { page } from '$app/state';
-	import { clearCelebrations } from '$lib/client/celebrate';
-	import { install } from '$lib/client/install.svelte';
-	import { getI18n, setI18n } from '$lib/i18n/context';
-	import { direction } from '$lib/i18n/locales';
-	import InstallBanner from '$lib/components/InstallBanner.svelte';
-	import PersonBadge from '$lib/components/PersonBadge.svelte';
-	import PersonPicker from '$lib/components/PersonPicker.svelte';
+	import { clearCelebrations } from '#lib/client/celebrate.ts';
+	import { install } from '#lib/client/install.svelte.ts';
+	import { getI18n, setI18n } from '#lib/i18n/context.ts';
+	import { direction } from '#lib/i18n/locales.ts';
+	import InstallBanner from '#lib/components/InstallBanner.svelte';
+	import PersonBadge from '#lib/components/PersonBadge.svelte';
+	import PersonPicker from '#lib/components/PersonPicker.svelte';
 
 	let { data, children } = $props();
 

@@ -9,7 +9,7 @@
 	is the one i18n mistake that gets worse with every language added.
 -->
 <script lang="ts">
-	import { getI18n } from '$lib/i18n/context';
+	import { getI18n } from '#lib/i18n/context.ts';
 
 	const t = getI18n();
 </script>

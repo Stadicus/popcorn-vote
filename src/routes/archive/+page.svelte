@@ -1,10 +1,10 @@
 <script lang="ts">
-	import { call, errorText } from '$lib/client/api';
-	import Poster from '$lib/components/Poster.svelte';
-	import Stars from '$lib/components/Stars.svelte';
-	import { getI18n, getLocale } from '$lib/i18n/context';
-	import { formatLocale } from '$lib/i18n/locales';
-	import { listNames } from '$lib/member';
+	import { call, errorText } from '#lib/client/api.ts';
+	import Poster from '#lib/components/Poster.svelte';
+	import Stars from '#lib/components/Stars.svelte';
+	import { getI18n, getLocale } from '#lib/i18n/context.ts';
+	import { formatLocale } from '#lib/i18n/locales.ts';
+	import { listNames } from '#lib/member.ts';
 
 	let { data } = $props();
 
@@ -74,11 +74,11 @@
 						{#if entry.average != null}
 							<div class="avg">
 								<Stars value={entry.average} size="1rem" />
-								<span class="muted"
-									>{t('archive.average', {
+								<span class="muted">
+									{t('archive.average', {
 										value: entry.average.toLocaleString(formatLocale(locale()))
-									})}</span
-								>
+									})}
+								</span>
 							</div>
 						{:else}
 							<div class="muted">{t('archive.noRating')}</div>
@@ -105,9 +105,9 @@
 					{#if reproposed[entry.id]}
 						<span class="muted"><a href="/"><strong>{t('archive.reproposed')}</strong></a> ✔</span>
 					{:else}
-						<button class="btn secondary" onclick={() => repropose(entry.id)}
-							>↻ {t('archive.repropose')}</button
-						>
+						<button class="btn secondary" onclick={() => repropose(entry.id)}>
+							↻ {t('archive.repropose')}
+						</button>
 					{/if}
 				</div>
 			</div>

@@ -1,5 +1,5 @@
 import type { PageServerLoad } from './$types';
-import { checkAttempt } from '$lib/server/auth';
+import { checkAttempt } from '#lib/server/auth.ts';
 
 export const load: PageServerLoad = async (event) => {
 	const users = event.locals.config.users ?? [];

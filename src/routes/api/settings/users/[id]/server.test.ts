@@ -1,12 +1,12 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { translator } from '$lib/i18n/translate';
+import { translator } from '#lib/i18n/translate.ts';
 
 const { replaceUsers, storedUsers } = vi.hoisted(() => ({
 	replaceUsers: vi.fn(),
 	storedUsers: vi.fn()
 }));
 
-vi.mock('$lib/server/config-service', () => ({ replaceUsers, storedUsers }));
+vi.mock('#lib/server/config-service.ts', () => ({ replaceUsers, storedUsers }));
 
 import { PUT } from './+server';
 

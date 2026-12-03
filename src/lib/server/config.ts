@@ -1,8 +1,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { parse } from 'yaml';
-import { DEFAULT_LOCALE, LOCALES, parseLocale, type Locale } from '$lib/i18n/locales';
-import { splitList } from '$lib/list';
+import { DEFAULT_LOCALE, LOCALES, parseLocale, type Locale } from '#lib/i18n/locales.ts';
+import { splitList } from '#lib/list.ts';
 import { log } from './log';
 
 export interface Member {
@@ -169,7 +169,7 @@ function env(name: string): string | undefined {
 /**
  * A person's colour, or the intended default. Only hex is usable: the interface
  * measures the brightness of the circle to keep text on it readable (see
- * `textColour` in $lib/member). A CSS name like `gold`, or an `rgb(…)`, could not
+ * `textColour` in #lib/member). A CSS name like `gold`, or an `rgb(…)`, could not
  * be measured and would get unreadable text in case of doubt.
  */
 function checkColour(value: unknown, fallbackValue: string): string {

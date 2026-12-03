@@ -217,7 +217,7 @@ jobs:
           echo "image=ghcr.io/${GITHUB_REPOSITORY,,}" >> "$GITHUB_OUTPUT"
           echo "slug=${PLATFORM//\//-}" >> "$GITHUB_OUTPUT"
       - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4
-      - uses: docker/login-action@dbcb813823bdd20940b903addbd779551569679f # v4
+      - uses: docker/login-action@81c6f93d4bc991e510b342a00b419b3bb4efc5c6 # v4
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
@@ -248,7 +248,7 @@ jobs:
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/digests"
           touch "$RUNNER_TEMP/digests/${DIGEST#sha256:}"
-      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: digest-${{ steps.target.outputs.slug }}
           path: ${{ runner.temp }}/digests/*
@@ -297,7 +297,7 @@ jobs:
             echo "::notice::$RELEASE_SHA is not the tip of main ($head_sha). Image publication is superseded."
             echo "publish_candidate=false" >> "$GITHUB_OUTPUT"
           fi
-      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         if: steps.target.outputs.publish_candidate == 'true'
         with:
           path: ${{ runner.temp }}/digests
@@ -305,7 +305,7 @@ jobs:
           merge-multiple: true
       - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4
         if: steps.target.outputs.publish_candidate == 'true'
-      - uses: docker/login-action@dbcb813823bdd20940b903addbd779551569679f # v4
+      - uses: docker/login-action@81c6f93d4bc991e510b342a00b419b3bb4efc5c6 # v4
         if: steps.target.outputs.publish_candidate == 'true'
         with:
           registry: ghcr.io
@@ -457,7 +457,7 @@ jobs:
             "$metadata_filter" \
             > "$metadata"
           echo "metadata_path=$metadata" >> "$GITHUB_OUTPUT"
-      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         if: steps.publish.outputs.published == 'true' && steps.metadata.outcome == 'success'
         # The immutable image tag already exists at this point. A transient
         # artifact-service failure must not suppress the matching GitHub release
@@ -537,7 +537,7 @@ jobs:
           # PAT used below. It would also suppress follow-up CI if permissions
           # were widened, so leave Git authentication to RELEASE_PR_TOKEN.
           persist-credentials: false
-      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
         with:
           node-version: 22
           cache: npm

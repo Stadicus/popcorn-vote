@@ -1,4 +1,4 @@
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 
 /**
  * The celebration: a popcorn supernova. A giant piece of popcorn grows, pops,

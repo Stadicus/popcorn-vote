@@ -1,14 +1,14 @@
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { AUTH_COOKIE, cookieValue } from '$lib/server/auth';
-import { saveInitialSetup } from '$lib/server/config-service';
-import { loadConfig } from '$lib/server/config';
-import { authCookie } from '$lib/server/cookies';
-import { authenticationMissing, pristineForSetup } from '$lib/server/setup';
-import { seedDemoMovies } from '$lib/server/demo';
-import { log } from '$lib/server/log';
-import { ensureBalances } from '$lib/server/game';
-import { isLocale } from '$lib/i18n/locales';
+import { AUTH_COOKIE, cookieValue } from '#lib/server/auth.ts';
+import { saveInitialSetup } from '#lib/server/config-service.ts';
+import { loadConfig } from '#lib/server/config.ts';
+import { authCookie } from '#lib/server/cookies.ts';
+import { authenticationMissing, pristineForSetup } from '#lib/server/setup.ts';
+import { seedDemoMovies } from '#lib/server/demo.ts';
+import { log } from '#lib/server/log.ts';
+import { ensureBalances } from '#lib/server/game.ts';
+import { isLocale } from '#lib/i18n/locales.ts';
 
 export const POST: RequestHandler = async ({ request, locals, cookies }) => {
 	if (!authenticationMissing(locals.config))

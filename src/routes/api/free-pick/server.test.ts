@@ -1,10 +1,10 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { RequestEvent } from './$types';
-import { createDb, type DB } from '$lib/server/db';
-import { ensureBalances, stake } from '$lib/server/game';
-import { translator } from '$lib/i18n/translate';
+import { createDb, type DB } from '#lib/server/db.ts';
+import { ensureBalances, stake } from '#lib/server/game.ts';
+import { translator } from '#lib/i18n/translate.ts';
 
-vi.mock('$lib/server/log', () => ({ log: { error: vi.fn() }, writes: () => false }));
+vi.mock('#lib/server/log.ts', () => ({ log: { error: vi.fn() }, writes: () => false }));
 
 import { POST } from './+server';
 

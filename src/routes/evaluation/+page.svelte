@@ -1,17 +1,17 @@
 <script lang="ts">
 	import { untrack } from 'svelte';
-	import { afterNavigate, goto, invalidateAll, replaceState } from '$app/navigation';
+	import { afterNavigate, goto, refreshAll, replaceState } from '$app/navigation';
 	import { page } from '$app/state';
-	import { call, errorText } from '$lib/client/api';
-	import { supernova } from '$lib/client/celebrate';
-	import { getI18n, getLocale } from '$lib/i18n/context';
-	import { listNames } from '$lib/member';
-	import { nightBoard, nightVerdict } from '$lib/standings';
-	import AbsentPicker from '$lib/components/AbsentPicker.svelte';
-	import ConfirmDialog from '$lib/components/ConfirmDialog.svelte';
-	import Poster from '$lib/components/Poster.svelte';
-	import Toast from '$lib/components/Toast.svelte';
-	import Wheel from '$lib/components/Wheel.svelte';
+	import { call, errorText } from '#lib/client/api.ts';
+	import { supernova } from '#lib/client/celebrate.ts';
+	import { getI18n, getLocale } from '#lib/i18n/context.ts';
+	import { listNames } from '#lib/member.ts';
+	import { nightBoard, nightVerdict } from '#lib/standings.ts';
+	import AbsentPicker from '#lib/components/AbsentPicker.svelte';
+	import ConfirmDialog from '#lib/components/ConfirmDialog.svelte';
+	import Poster from '#lib/components/Poster.svelte';
+	import Toast from '#lib/components/Toast.svelte';
+	import Wheel from '#lib/components/Wheel.svelte';
 
 	interface WheelData {
 		candidates: { movieId: number; title: string }[];
@@ -86,7 +86,7 @@
 	 *
 	 * Guarded because `AbortSignal.timeout` arrived in Safari 16, and this app
 	 * still meets older iPhones (see the `Intl.Segmenter` fallback in
-	 * `$lib/member`). Without the guard this would throw before the request was
+	 * `#lib/member`). Without the guard this would throw before the request was
 	 * even made, and the row would stay dead for good.
 	 */
 	function publishTimeout(): AbortSignal | undefined {
@@ -124,7 +124,7 @@
 		if (!result.ok || !result.data) {
 			error = errorText(result, t);
 			errorHolds = Boolean(result.reference);
-			await invalidateAll();
+			await refreshAll();
 			return;
 		}
 		if (result.data.wheel) {
@@ -143,7 +143,7 @@
 
 	async function celebrate(winner: WinnerView) {
 		reveal = winner;
-		await invalidateAll();
+		await refreshAll();
 		await supernova();
 	}
 
@@ -227,12 +227,12 @@
 		{/if}
 
 		<div class="wactions">
-			<button class="btn" disabled={busy} onclick={() => (confirmWatched = true)}
-				>✅ {t('evaluation.watched')}</button
-			>
-			<button class="btn secondary" disabled={busy} onclick={() => (confirmRevert = true)}
-				>{t('evaluation.revert')}</button
-			>
+			<button class="btn" disabled={busy} onclick={() => (confirmWatched = true)}>
+				✅ {t('evaluation.watched')}
+			</button>
+			<button class="btn secondary" disabled={busy} onclick={() => (confirmRevert = true)}>
+				{t('evaluation.revert')}
+			</button>
 		</div>
 	</div>
 	<p class="muted center">{t('evaluation.winnerPending')}</p>

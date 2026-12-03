@@ -1,5 +1,5 @@
 import type { PageServerLoad } from './$types';
-import { keyProblem } from '$lib/server/keys';
+import { keyProblem } from '#lib/server/keys.ts';
 
 /**
  * A missing OMDb key costs the IMDb rating and nothing else, movies can be

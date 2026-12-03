@@ -1,9 +1,9 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
-	import { call, errorText, redirectIfUnauthorized } from '$lib/client/api';
-	import { getI18n, getLocale } from '$lib/i18n/context';
-	import { formatLocale } from '$lib/i18n/locales';
-	import ConfirmDialog from '$lib/components/ConfirmDialog.svelte';
+	import { call, errorText, redirectIfUnauthorized } from '#lib/client/api.ts';
+	import { getI18n, getLocale } from '#lib/i18n/context.ts';
+	import { formatLocale } from '#lib/i18n/locales.ts';
+	import ConfirmDialog from '#lib/components/ConfirmDialog.svelte';
 
 	interface Hit {
 		tmdbId: number;
@@ -279,9 +279,9 @@
 			<button class="btn" disabled={adding} onclick={() => selected && propose({ tmdbId: selected.tmdbId })}>
 				➕ {t('propose.add')}
 			</button>
-			<button class="btn secondary" onclick={() => ((selected = null), (preview = null))}
-				>{t('propose.backToHits')}</button
-			>
+			<button class="btn secondary" onclick={() => ((selected = null), (preview = null))}>
+				{t('propose.backToHits')}
+			</button>
 		</div>
 
 		{#if previewLoading}

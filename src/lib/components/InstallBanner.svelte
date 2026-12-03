@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { install } from '$lib/client/install.svelte';
-	import InstallHowto from '$lib/components/InstallHowto.svelte';
-	import { getI18n } from '$lib/i18n/context';
+	import { install } from '#lib/client/install.svelte.ts';
+	import InstallHowto from '#lib/components/InstallHowto.svelte';
+	import { getI18n } from '#lib/i18n/context.ts';
 
 	const t = getI18n();
 
@@ -26,9 +26,9 @@
 		{#if install.prompt}
 			<button class="go" onclick={() => install.run()}>{t('install.action')}</button>
 		{:else}
-			<button class="go" onclick={() => (howto = !howto)} aria-expanded={howto}
-				>{t('install.howtoAction')}</button
-			>
+			<button class="go" onclick={() => (howto = !howto)} aria-expanded={howto}>
+				{t('install.howtoAction')}
+			</button>
 		{/if}
 		<button class="zu" onclick={() => install.dismiss()} aria-label={t('install.dismiss')}>✕</button>
 	</div>

@@ -1,8 +1,8 @@
 <script lang="ts">
 	// Shows, and optionally takes, 1–5 stars in half steps. Half stars come from a
 	// width-clipped overlay row, that works on every device.
-	import { getI18n, getLocale } from '$lib/i18n/context';
-	import { formatLocale } from '$lib/i18n/locales';
+	import { getI18n, getLocale } from '#lib/i18n/context.ts';
+	import { formatLocale } from '#lib/i18n/locales.ts';
 
 	let {
 		value = null,

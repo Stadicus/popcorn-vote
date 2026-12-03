@@ -2,7 +2,7 @@
  * Which languages the interface speaks, and how a request picks one.
  *
  * Shared by server and client, so nothing in here may import from
- * `$lib/server/**`.
+ * `#lib/server/**`.
  */
 
 /** Every shipped language. English is the source; the rest are translations. */

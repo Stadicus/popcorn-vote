@@ -1,6 +1,6 @@
 import type { PageServerLoad } from './$types';
-import { publicSettings, requireAdmin } from '$lib/server/settings';
-import { APP_VERSION } from '$lib/version';
+import { publicSettings, requireAdmin } from '#lib/server/settings.ts';
+import { APP_VERSION } from '#lib/version.ts';
 
 export const load: PageServerLoad = (event) => {
 	requireAdmin(event);

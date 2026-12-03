@@ -1,9 +1,9 @@
 <script lang="ts">
-	import type { MessageKey } from '$lib/i18n/catalogues';
-	import { getI18n, getLocale } from '$lib/i18n/context';
-	import { formatLocale } from '$lib/i18n/locales';
-	import { listNames } from '$lib/member';
-	import type { BlockedMovie } from '$lib/standings';
+	import type { MessageKey } from '#lib/i18n/catalogues.ts';
+	import { getI18n, getLocale } from '#lib/i18n/context.ts';
+	import { formatLocale } from '#lib/i18n/locales.ts';
+	import { listNames } from '#lib/member.ts';
+	import type { BlockedMovie } from '#lib/standings.ts';
 
 	let { data } = $props();
 

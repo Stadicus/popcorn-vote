@@ -1,9 +1,9 @@
 <script lang="ts">
-	import { goto, invalidateAll } from '$app/navigation';
+	import { goto, refreshAll } from '$app/navigation';
 	import { untrack } from 'svelte';
-	import ConfirmDialog from '$lib/components/ConfirmDialog.svelte';
-	import Toast from '$lib/components/Toast.svelte';
-	import { getI18n } from '$lib/i18n/context';
+	import ConfirmDialog from '#lib/components/ConfirmDialog.svelte';
+	import Toast from '#lib/components/Toast.svelte';
+	import { getI18n } from '#lib/i18n/context.ts';
 
 	let { data } = $props();
 	const t = getI18n();
@@ -59,7 +59,8 @@
 		try {
 			const response = await fetch(url, {
 				method,
-				headers: body ? { 'Content-Type': 'application/json' } : undefined,
+				// Needed without a body too, see `call()` in #lib/client/api.ts.
+				headers: { 'Content-Type': 'application/json' },
 				body: body ? JSON.stringify(body) : undefined
 			});
 			const result = await response.json().catch(() => ({}));
@@ -71,7 +72,7 @@
 				error = result.error ?? t('settings.saveFailed');
 				return null;
 			}
-			await invalidateAll();
+			await refreshAll();
 			const fresh = await fetch('/api/settings');
 			if (fresh.ok) settings = await fresh.json();
 			message = t('settings.saved');
@@ -148,10 +149,9 @@
 <div class="settings-layout">
 	<nav class="section-nav" aria-label={t('settings.sections')}>
 		{#each Object.entries(labels).filter(([key]) => availableTabs.includes(key)) as [key, label] (key)}
-			<button class:active={tab === key} onclick={() => (tab = key as typeof tab)}
-				><span>{key === 'general' ? '⌂' : key === 'users' ? '♟' : key === 'security' ? '◇' : '⋯'}</span
-				>{label}</button
-			>
+			<button class:active={tab === key} onclick={() => (tab = key as typeof tab)}>
+				<span>{key === 'general' ? '⌂' : key === 'users' ? '♟' : key === 'security' ? '◇' : '⋯'}</span>{label}
+			</button>
 		{/each}
 	</nav>
 
@@ -165,23 +165,23 @@
 				<span>01</span>
 			</div>
 			<div class="form-grid">
-				<label
-					>{t('settings.instanceName')}<input
+				<label>
+					{t('settings.instanceName')}<input
 						bind:value={title}
 						dir="auto"
 						disabled={!settings.general.title.editable}
 						maxlength="80"
-					/>{#if !settings.general.title.editable}<small>{envHint(settings.general.title.source)}</small
-						>{/if}</label
-				>
-				<label
-					>{t('settings.timezone')}<input
+					/>{#if !settings.general.title.editable}<small>{envHint(settings.general.title.source)}</small>{/if}
+				</label>
+				<label>
+					{t('settings.timezone')}<input
 						bind:value={timezone}
 						disabled={!settings.general.timezone.editable}
 						placeholder="Europe/Zurich"
-					/>{#if !settings.general.timezone.editable}<small>{envHint(settings.general.timezone.source)}</small
-						>{/if}</label
-				>
+					/>{#if !settings.general.timezone.editable}<small>
+							{envHint(settings.general.timezone.source)}
+						</small>{/if}
+				</label>
 			</div>
 			<button class="btn save" onclick={saveSettings} disabled={busy}>{t('settings.saveChanges')}</button>
 		{:else if tab === 'users'}
@@ -204,15 +204,18 @@
 							</p>
 						</div>
 						<div class="row-actions">
-							<button class="btn secondary" onclick={() => editUser(user)}>{t('settings.edit')}</button
-							><button
+							<button class="btn secondary" onclick={() => editUser(user)}>
+								{t('settings.edit')}
+							</button><button
 								class="icon-danger"
 								aria-label={t('settings.deleteNamed', { name: user.name })}
 								onclick={() => {
 									deleteUser = user;
 									deleteOpen = true;
-								}}>×</button
+								}}
 							>
+								×
+							</button>
 						</div>
 					</article>
 				{/each}
@@ -226,21 +229,24 @@
 				</div>
 				<span>03</span>
 			</div>
-			<label
-				>{t('settings.logoutAfter')}<select
+			<label>
+				{t('settings.logoutAfter')}<select
 					bind:value={sessionTimeout}
 					disabled={!settings.security.sessionTimeout.editable}
-					>{#if customTimeout}<option value={Number(sessionTimeout)}
-							>{timeoutLabel(Number(sessionTimeout))}</option
-						>{/if}<option value={1800}>30 min</option><option value={3600}>1 h</option><option value={28800}
-						>8 h</option
-					><option value={604800}>{t('settings.oneWeek')}</option><option value={31536000}
-						>{t('settings.oneYear')}</option
-					></select
-				>{#if !settings.security.sessionTimeout.editable}<small
-						>{envHint(settings.security.sessionTimeout.source)}</small
-					>{/if}</label
-			>
+				>
+					{#if customTimeout}<option value={Number(sessionTimeout)}>
+							{timeoutLabel(Number(sessionTimeout))}
+						</option>{/if}<option value={1800}>30 min</option><option value={3600}>1 h</option><option
+						value={28800}
+					>
+						8 h
+					</option><option value={604800}>{t('settings.oneWeek')}</option><option value={31536000}>
+						{t('settings.oneYear')}
+					</option>
+				</select>{#if !settings.security.sessionTimeout.editable}<small>
+						{envHint(settings.security.sessionTimeout.source)}
+					</small>{/if}
+			</label>
 			<p class="notice">
 				◇ {t('settings.pinSecurity')}
 			</p>
@@ -286,28 +292,28 @@
 				</div>
 				<button type="button" aria-label={t('settings.close')} onclick={() => (editorOpen = false)}>×</button>
 			</div>
-			<label
-				>{t('settings.displayName')}<input
+			<label>
+				{t('settings.displayName')}<input
 					bind:value={editName}
 					dir="auto"
 					minlength="2"
 					maxlength="80"
 					required
-				/></label
-			>
-			<label
-				>{t('settings.role')}<select bind:value={editRole}
-					><option value="user">{t('settings.user')}</option><option value="admin"
-						>{t('settings.administrator')}</option
-					></select
-				></label
-			>
-			<label class="check"
-				><input type="checkbox" bind:checked={editEnabled} />
-				{t('settings.accountEnabled')}</label
-			>
-			<label
-				>{editingId ? t('settings.newPinOptional') : 'PIN'}<input
+				/>
+			</label>
+			<label>
+				{t('settings.role')}<select bind:value={editRole}>
+					<option value="user">{t('settings.user')}</option><option value="admin">
+						{t('settings.administrator')}
+					</option>
+				</select>
+			</label>
+			<label class="check">
+				<input type="checkbox" bind:checked={editEnabled} />
+				{t('settings.accountEnabled')}
+			</label>
+			<label>
+				{editingId ? t('settings.newPinOptional') : 'PIN'}<input
 					bind:value={editPin}
 					type="password"
 					inputmode="numeric"
@@ -316,10 +322,10 @@
 					maxlength="4"
 					required={!editingId}
 					autocomplete="new-password"
-				/></label
-			>
-			<label
-				>{t('settings.confirmPin')}<input
+				/>
+			</label>
+			<label>
+				{t('settings.confirmPin')}<input
 					bind:value={confirmPin}
 					type="password"
 					inputmode="numeric"
@@ -328,12 +334,12 @@
 					maxlength="4"
 					required={!editingId || editPin.length > 0}
 					autocomplete="new-password"
-				/></label
-			>
+				/>
+			</label>
 			<div class="editor-actions">
-				<button type="button" class="btn secondary" onclick={() => (editorOpen = false)}
-					>{t('dialog.cancel')}</button
-				><button class="btn" disabled={busy}>{t('settings.save')}</button>
+				<button type="button" class="btn secondary" onclick={() => (editorOpen = false)}>
+					{t('dialog.cancel')}
+				</button><button class="btn" disabled={busy}>{t('settings.save')}</button>
 			</div>
 		</form>
 	</div>
@@ -346,10 +352,11 @@
 	danger
 	{busy}
 	onconfirm={removeUser}
-	><p>
-		{t('settings.deleteUserBody', { name: deleteUser?.name ?? '' })}
-	</p></ConfirmDialog
 >
+	<p>
+		{t('settings.deleteUserBody', { name: deleteUser?.name ?? '' })}
+	</p>
+</ConfirmDialog>
 
 <style>
 	.settings-head {
