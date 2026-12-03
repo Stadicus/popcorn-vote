@@ -52,7 +52,7 @@ family's film diary.
   runtime, genre, IMDb rating and trailer from TMDB and OMDb.
 
 - **Vote fairly:** Everyone starts with three votes, gets one more each week and
-  can save up to five. Votes can be moved at any time and are visible to
+  can hold up to five, placed votes included. Votes can be moved at any time and are visible to
   everyone.
 
 - **Reveal the winner:** The most votes win; a wheel of fortune resolves a tie.

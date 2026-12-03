@@ -62,7 +62,7 @@ token:
   hour: 8 # whole hour, 0–23
   amount: 1 # votes per credit, 1–99. Whatever does not fit below the cap
   #           is not credited; the rest expires
-  cap: 5 # cap for unused votes, 1–99
+  cap: 5 # cap for free and placed votes together, 1–99
   start: 3 # starting balance for new people
 
 # Languages. Two different things, so configured separately: 'interface' is the

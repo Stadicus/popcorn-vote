@@ -122,8 +122,8 @@
 	"movie.confirmDeleteButton": "Elimina",
 	"movie.confirmDeleteTitle": "Eliminare la proposta?",
 	"movie.confirmDeleteTokens": {
-		"one": "Il voto torna a chi lo ha dato, fino a un saldo di {cap}. Quello che supera il limite va perso, quindi potresti preferire eliminare il film più tardi.",
-		"other": "I {n} voti tornano a chi li ha dati, fino a un saldo di {cap} a persona. Quello che supera il limite va perso, quindi potresti preferire eliminare il film più tardi."
+		"one": "Il voto torna a chi lo ha dato.",
+		"other": "I {n} voti tornano a chi li ha dati."
 	},
 	"movie.confirmPickBlocked": "Questo film ha voti di {names}. Solo quando ci sono tutti.",
 	"movie.confirmPickBody": "Questo ignora la votazione.",
@@ -239,13 +239,10 @@
 	"stars.label": "{value} stelle",
 	"stars.none": "Non ancora valutato",
 	"stars.value": "{value} stelle su 5",
-	"token.capReached": {
-		"one": "Il tuo saldo è pieno. Usa un voto o il prossimo andrà perso di {weekday}.",
-		"other": "Il tuo saldo è pieno. Usa un voto o i prossimi {n} andranno persi di {weekday}."
-	},
+	"token.capReached": "Limite di voti raggiunto ({cap}). Riceverai nuovi voti dopo la visione di un film con i tuoi voti.",
 	"token.credit": {
-		"one": "Ricevi un nuovo voto ogni {weekday} alle {time}, fino a un saldo di {cap}.",
-		"other": "Ricevi {n} nuovi voti ogni {weekday} alle {time}, fino a un saldo di {cap}."
+		"one": "Ricevi un nuovo voto ogni {weekday} alle {time}, fino a {cap} in totale, compresi i voti sui film.",
+		"other": "Ricevi {n} nuovi voti ogni {weekday} alle {time}, fino a {cap} in totale, compresi i voti sui film."
 	},
 	"trash.confirmPurgeBody": "Questa azione non può essere annullata.",
 	"trash.confirmPurgeButton": "Elimina",
@@ -362,7 +359,7 @@
 	"setup.sources": "Dove guardate i film",
 	"setup.sourcesHint": "Separa le opzioni con virgole, ad esempio Netflix, Cinema o Server domestico.",
 	"setup.startTokens": "Voti iniziali",
-	"setup.tokenCap": "Massimo di voti conservati",
+	"setup.tokenCap": "Massimo di voti per persona, compresi quelli assegnati",
 	"setup.tokensPerCredit": "Voti ogni settimana",
 	"setup.errorMovieKeys": "Inserisci una chiave API TMDB valida.",
 	"setup.getOmdbKey": "Ottieni una chiave OMDb",

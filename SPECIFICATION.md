@@ -13,7 +13,7 @@ proxy.
 ## 2. Votes and film lifecycle
 
 - Each configured member receives votes on the configured weekday and hour.
-  Unused votes accumulate up to the configured cap.
+  Free and placed votes together never exceed the configured cap through a credit.
 - A member can add or remove votes from any proposed film while it is on the
   list. A vote belongs to the member, not to the device.
 - Evaluation selects a film with the highest number of votes. A tie is resolved

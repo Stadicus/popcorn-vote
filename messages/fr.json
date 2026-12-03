@@ -122,8 +122,8 @@
 	"movie.confirmDeleteButton": "Supprimer",
 	"movie.confirmDeleteTitle": "Supprimer la proposition ?",
 	"movie.confirmDeleteTokens": {
-		"one": "Le vote revient à son propriétaire, dans la limite d'un solde de {cap}. Tout dépassement est perdu ; vous préférerez peut-être supprimer le film plus tard.",
-		"other": "Les {n} votes reviennent à leurs propriétaires, dans la limite d'un solde de {cap} chacun. Tout dépassement est perdu ; vous préférerez peut-être supprimer le film plus tard."
+		"one": "Le vote revient à son propriétaire.",
+		"other": "Les {n} votes reviennent à leurs propriétaires."
 	},
 	"movie.confirmPickBlocked": "Ce film a des votes de {names}. Pas avant que tout le monde soit là.",
 	"movie.confirmPickBody": "Cela ignore le vote.",
@@ -239,13 +239,10 @@
 	"stars.label": "{value} étoiles",
 	"stars.none": "Pas encore noté",
 	"stars.value": "{value} étoiles sur 5",
-	"token.capReached": {
-		"one": "Votre solde est plein. Dépensez un vote, sinon le prochain sera perdu le {weekday}.",
-		"other": "Votre solde est plein. Dépensez un vote, sinon les {n} prochains seront perdus le {weekday}."
-	},
+	"token.capReached": "Limite de votes atteinte ({cap}). Vous recevrez de nouveaux votes une fois qu'un film portant vos votes aura été regardé.",
 	"token.credit": {
-		"one": "Recevez un nouveau vote chaque {weekday} à {time}, jusqu'à un solde de {cap}.",
-		"other": "Recevez {n} nouveaux votes chaque {weekday} à {time}, jusqu'à un solde de {cap}."
+		"one": "Recevez un nouveau vote chaque {weekday} à {time}, jusqu'à {cap} au total, votes placés compris.",
+		"other": "Recevez {n} nouveaux votes chaque {weekday} à {time}, jusqu'à {cap} au total, votes placés compris."
 	},
 	"trash.confirmPurgeBody": "Cette action est irréversible.",
 	"trash.confirmPurgeButton": "Supprimer",
@@ -362,7 +359,7 @@
 	"setup.sources": "Où regardez-vous les films ?",
 	"setup.sourcesHint": "Séparez les choix par des virgules, par exemple Netflix, Cinéma ou Serveur domestique.",
 	"setup.startTokens": "Votes de départ",
-	"setup.tokenCap": "Maximum de votes conservés",
+	"setup.tokenCap": "Maximum de votes par personne, votes placés compris",
 	"setup.tokensPerCredit": "Votes par semaine",
 	"setup.errorMovieKeys": "Saisissez une clé API TMDB valide.",
 	"setup.getOmdbKey": "Obtenir une clé OMDb",

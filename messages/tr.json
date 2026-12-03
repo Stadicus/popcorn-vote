@@ -122,8 +122,8 @@
 	"movie.confirmDeleteButton": "Sil",
 	"movie.confirmDeleteTitle": "Öneri silinsin mi?",
 	"movie.confirmDeleteTokens": {
-		"one": "Oy, {cap} bakiye sınırına kadar sahibine geri döner. Sınırı aşan kısım kaybolur; filmi daha sonra silmek isteyebilirsin.",
-		"other": "{n} oy, kişi başına {cap} bakiye sınırına kadar sahiplerine geri döner. Sınırı aşan kısım kaybolur; filmi daha sonra silmek isteyebilirsin."
+		"one": "Oy, sahibine geri döner.",
+		"other": "{n} oy, sahiplerine geri döner."
 	},
 	"movie.confirmPickBlocked": "Bu filmde {names} oyu var. Ancak herkes buradayken.",
 	"movie.confirmPickBody": "Bu işlem oylamayı atlar.",
@@ -239,13 +239,10 @@
 	"stars.label": "{value} yıldız",
 	"stars.none": "Henüz puanlanmadı",
 	"stars.value": "5 üzerinden {value} yıldız",
-	"token.capReached": {
-		"one": "Bakiyen dolu. Bir oy kullan, yoksa sıradaki oy {weekday} günü kaybolur.",
-		"other": "Bakiyen dolu. Bir oy kullan, yoksa sıradaki {n} oy {weekday} günü kaybolur."
-	},
+	"token.capReached": "Oy sınırına ulaşıldı ({cap}). Oy verdiğin bir film izlendikten sonra yeni oy alırsın.",
 	"token.credit": {
-		"one": "Haftalık yeni oy: 1. Zaman: {weekday}, {time}. Bakiye sınırı: {cap}.",
-		"other": "Haftalık yeni oy: {n}. Zaman: {weekday}, {time}. Bakiye sınırı: {cap}."
+		"one": "Haftalık yeni oy: 1. Zaman: {weekday}, {time}. Filmlere verilen oylar dahil toplam sınır: {cap}.",
+		"other": "Haftalık yeni oy: {n}. Zaman: {weekday}, {time}. Filmlere verilen oylar dahil toplam sınır: {cap}."
 	},
 	"trash.confirmPurgeBody": "Bu işlem geri alınamaz.",
 	"trash.confirmPurgeButton": "Sil",
@@ -362,7 +359,7 @@
 	"setup.sources": "Filmleri nerede izliyorsunuz",
 	"setup.sourcesHint": "Separate choices with commas, for example Netflix, Cinema, or Home server.",
 	"setup.startTokens": "Başlangıç oyları",
-	"setup.tokenCap": "Saklanabilecek en fazla oy",
+	"setup.tokenCap": "Kişi başına en fazla oy (verilen oylar dahil)",
 	"setup.tokensPerCredit": "Haftalık oylar",
 	"setup.errorMovieKeys": "Geçerli bir TMDB API anahtarı girin.",
 	"setup.getOmdbKey": "Get an OMDb key",

@@ -122,7 +122,7 @@
 	"movie.confirmDeleteButton": "削除",
 	"movie.confirmDeleteTitle": "提案を削除しますか？",
 	"movie.confirmDeleteTokens": {
-		"other": "{n}票は各自の残り票{cap}票を上限に戻されます。上限を超えた分は失われるため、後で削除した方がよい場合があります。"
+		"other": "{n}票は投票した人に戻されます。"
 	},
 	"movie.confirmPickBlocked": "この映画には{names}が投票しています。いないときは選べません。",
 	"movie.confirmPickBody": "投票を行わずに選びます。",
@@ -235,11 +235,9 @@
 	"stars.label": "評価 {value}",
 	"stars.none": "未評価",
 	"stars.value": "5点中{value}",
-	"token.capReached": {
-		"other": "残り票が上限です。1票使わないと、{weekday}に次の{n}票が失われます。"
-	},
+	"token.capReached": "票の上限（{cap}票）に達しています。あなたが投票した映画を見終わると、新しい票を受け取れます。",
 	"token.credit": {
-		"other": "毎週{weekday}の{time}に{n}票追加されます。上限は{cap}票です。"
+		"other": "毎週{weekday}の{time}に{n}票追加されます。上限は、映画に入れた票も含めて合計{cap}票です。"
 	},
 	"trash.confirmPurgeBody": "この操作は取り消せません。",
 	"trash.confirmPurgeButton": "削除",
@@ -355,7 +353,7 @@
 	"setup.sources": "映画を見る場所",
 	"setup.sourcesHint": "Separate choices with commas, for example Netflix, Cinema, or Home server.",
 	"setup.startTokens": "開始時の票数",
-	"setup.tokenCap": "貯められる最大票数",
+	"setup.tokenCap": "1人あたりの最大票数（投票済みを含む）",
 	"setup.tokensPerCredit": "毎週追加する票数",
 	"setup.errorMovieKeys": "有効なTMDB APIキーを入力してください。",
 	"setup.getOmdbKey": "Get an OMDb key",

@@ -10,7 +10,6 @@
 	import InstallBanner from '$lib/components/InstallBanner.svelte';
 	import PersonBadge from '$lib/components/PersonBadge.svelte';
 	import PersonPicker from '$lib/components/PersonPicker.svelte';
-	import { capReachedSentence } from '$lib/tokentext';
 
 	let { data, children } = $props();
 
@@ -100,15 +99,10 @@
 		<InstallBanner />
 	{/if}
 
-	{#if me && data.balance >= data.tokenCap}
-		<div class="capnote">
-			{capReachedSentence(t, data.locale, {
-				amount: data.tokenAmount,
-				weekday: data.tokenWeekday,
-				hour: data.tokenHour,
-				cap: data.tokenCap
-			})}
-		</div>
+	<!-- Only on the list: whoever votes regularly sits at the limit most of the
+	     time, and the notice must not follow them onto every page. -->
+	{#if me && page.url.pathname === '/' && data.balance + data.placed >= data.tokenCap}
+		<div class="capnote">{t('token.capReached', { cap: data.tokenCap })}</div>
 	{/if}
 
 	<!-- The movie list is a poster grid and may use up a wide monitor; text pages

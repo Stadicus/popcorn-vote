@@ -111,8 +111,9 @@ it, none is golden. Gold means "in the lead" throughout the app – the film
 already confirmed for the evening, by contrast, carries the orange accent
 colour, since nothing about it can change any more.
 
-At the top you can see your own balance of free votes. Once it is full
-(five), a hint appears so that Sunday's vote does not expire by accident. A
+At the top you can see your own balance of free votes. Once your free and
+placed votes together reach the limit (five), the film list says so: new votes
+come after a film with your votes on it has been watched. A
 tap on your own name opens the person picker; it shows, next to each person,
 how many free votes they currently have. Like every dialogue in the app, it
 also closes with a click outside it, without changing anything.
@@ -316,23 +317,25 @@ several missed Sundays.
 The weekday, time, and amount are configurable (see section 7). The wording
 in the app always states what is actually configured.
 
-**No one can save up more than the configured cap** – the default is five.
-Anyone who already has five free votes at credit time does not get another
-one; the surplus simply expires. The app warns in good time when the
-balance is full. Important: votes already placed on films do not count
-towards the balance – so anyone who votes regularly never runs into the cap.
+**No one can hold more votes than the configured cap** – the default is five.
+Free votes and votes already placed on films count together, so placing votes
+makes no room for new ones. Anyone at the cap at credit time does not get
+another one; the surplus simply expires. Room appears once a film with their
+votes on it has been watched. The film list says so when the limit is reached.
 
 If the credit is set to more than one vote, **only as much as fits below
 the cap is booked**: someone at four out of five gets exactly one of three
 votes, and the other two expire.
+
+Up to v1.4.0 only free votes counted towards the cap. The first start of a newer
+version therefore removes free votes from anyone above it; placed votes stay.
 
 ### Placing votes
 
 The balance can be split up however you like – one vote here, three there,
 even on your own suggestion. A placed vote is not final: it can be taken
 back and put elsewhere at any time before the next evaluation. Nothing is
-ever lost by taking a vote back, even if the balance briefly exceeds the
-cap as a result – the cap only applies at the weekly credit.
+ever lost by taking a vote back: it already counted towards the cap.
 
 Voting is **not secret**: everyone can see at any time who has placed how
 many votes on which film.
@@ -406,8 +409,6 @@ round.
 You may only delete **your own suggestions**. Doing so, all votes that
 other people had placed on the film go straight back to the people they
 belong to – no one loses a vote because someone withdraws their suggestion.
-Only if this would take someone over five free votes is it capped at five;
-the app points this out before deleting, so you can wait if need be.
 
 ### When someone leaves the family
 
@@ -420,7 +421,7 @@ continue to show their name.
 | Question | Answer |
 |---|---|
 | How many votes per week? | One per person, Sunday at eight (configurable) |
-| Maximum that can be saved? | Five – above that, the Sunday vote expires (configurable) |
+| Maximum per person? | Five, free and placed together – above that, the Sunday vote expires (configurable) |
 | Can votes be split? | Yes, however you like, even on your own suggestion |
 | Can votes be taken back? | Any time until the evaluation, without loss |
 | Is voting secret? | No, everything is visible to everyone |
@@ -764,7 +765,7 @@ person.
 
 **Adding a person:** write a new block into the members list and restart
 the container. The person starts with the opening balance of three votes
-(`token.start`) and gets their credit from the following Sunday.
+(`token.start`, never more than the cap) and gets their credit from the following Sunday.
 
 **Removing a person:** delete the block from the list and restart the
 container. Their votes expire, their suggestions and ratings remain
@@ -846,8 +847,8 @@ database had a number for this film. If the key itself is unusable, there is
 a line about it under "More". Everything else works independently of this.
 
 **"Someone did not get their Sunday vote."**
-Check whether their balance was already full (five free votes) – in that
-case the new vote expires deliberately. If the server was off, the credit is
+Check whether they already had five votes, free and placed on films together –
+in that case the new vote expires deliberately. If the server was off, the credit is
 made up automatically at the next start.
 
 **"A device is suddenly asked for the PIN again."**

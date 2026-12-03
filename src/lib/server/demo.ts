@@ -1,6 +1,6 @@
 import type { DB } from './db';
 import type { AppConfig, Member } from './config';
-import { confirmWatched, deleteMovie, ensureBalances, evaluate, rate, stake } from './game';
+import { confirmWatched, deleteMovie, ensureBalances, evaluate, getPlaced, rate, stake } from './game';
 import { searchMovies, fetchDetails } from './tmdb';
 import { log } from './log';
 
@@ -169,9 +169,12 @@ function writeEverything(db: DB, config: AppConfig, data: Map<string, Record<str
 			created++;
 		}
 
-		// Plausible balances at the end: one person at the cap, so that the "balance
-		// full" notice is visible on the test instance too.
-		config.members.forEach((m, i) => balance.run(Math.max(1, config.tokenCap - i), m.id));
+		// Plausible balances at the end: one person at the cap, so that the "limit
+		// reached" notice is visible on the test instance too.
+		config.members.forEach((m, i) => {
+			const room = Math.max(0, config.tokenCap - getPlaced(db, m.id));
+			balance.run(Math.max(Math.min(1, room), room - i), m.id);
+		});
 		return created;
 	});
 	return tx();

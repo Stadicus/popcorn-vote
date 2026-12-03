@@ -1,7 +1,7 @@
 import type { LayoutServerLoad } from './$types';
 import { isLocale, LANG_COOKIE } from '$lib/i18n/locales';
 import { DEFAULT_TITLE } from '$lib/server/config';
-import { getBalance } from '$lib/server/game';
+import { getBalance, getPlaced } from '$lib/server/game';
 import { balances, winnerMovie } from '$lib/server/views';
 
 export const load: LayoutServerLoad = async ({ cookies, locals }) => {
@@ -27,6 +27,7 @@ export const load: LayoutServerLoad = async ({ cookies, locals }) => {
 			members: [],
 			personId: null,
 			balance: 0,
+			placed: 0,
 			balances: {},
 			// The credit rules are no secret, they are in every example
 			// configuration. The texts that mention them need these in both
@@ -46,6 +47,7 @@ export const load: LayoutServerLoad = async ({ cookies, locals }) => {
 		members: locals.config.members,
 		personId: locals.personId,
 		balance: locals.personId ? getBalance(locals.db, locals.personId) : 0,
+		placed: locals.personId ? getPlaced(locals.db, locals.personId) : 0,
 		// Everyone's balance for the picker, so you can see who still has tokens
 		// left before switching.
 		balances: balances(locals.db, locals.config),

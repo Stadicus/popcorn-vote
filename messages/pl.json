@@ -122,10 +122,10 @@
 	"movie.confirmDeleteButton": "Usuń",
 	"movie.confirmDeleteTitle": "Usunąć propozycję?",
 	"movie.confirmDeleteTokens": {
-		"one": "Głos wróci do osoby, która go oddała, do salda {cap}. Nadwyżka przepadnie, więc lepiej rozważyć usunięcie filmu później.",
-		"few": "{n} głosy wrócą do głosujących, do salda {cap} na osobę. Nadwyżka przepadnie, więc lepiej rozważyć usunięcie filmu później.",
-		"many": "{n} głosów wróci do głosujących, do salda {cap} na osobę. Nadwyżka przepadnie, więc lepiej rozważyć usunięcie filmu później.",
-		"other": "Głosy ({n}) wrócą do głosujących, do salda {cap} na osobę. Nadwyżka przepadnie, więc lepiej rozważyć usunięcie filmu później."
+		"one": "Głos wróci do osoby, która go oddała.",
+		"few": "{n} głosy wrócą do głosujących.",
+		"many": "{n} głosów wróci do głosujących.",
+		"other": "Głosy ({n}) wrócą do głosujących."
 	},
 	"movie.confirmPickBlocked": "Ten film ma głosy od: {names}. Dopiero gdy wszyscy będą na miejscu.",
 	"movie.confirmPickBody": "To pomija głosowanie.",
@@ -247,17 +247,12 @@
 	"stars.label": "Ocena: {value}",
 	"stars.none": "Jeszcze bez oceny",
 	"stars.value": "Ocena: {value}/5",
-	"token.capReached": {
-		"one": "Saldo jest pełne. Wydaj głos, inaczej przepadnie następny ({weekday}).",
-		"few": "Saldo jest pełne. Wydaj głos, inaczej przepadną kolejne {n} ({weekday}).",
-		"many": "Saldo jest pełne. Wydaj głos, inaczej przepadnie kolejnych {n} ({weekday}).",
-		"other": "Saldo jest pełne. Wydaj głos, inaczej przepadną kolejne głosy: {n} ({weekday})."
-	},
+	"token.capReached": "Osiągnięto limit głosów ({cap}). Nowe głosy pojawią się po obejrzeniu filmu z Twoimi głosami.",
 	"token.credit": {
-		"one": "Nowy głos co tydzień: {weekday}, {time}. Maksymalne saldo: {cap}.",
-		"few": "Nowe głosy co tydzień: {n}. Termin: {weekday}, {time}. Maksymalne saldo: {cap}.",
-		"many": "Nowe głosy co tydzień: {n}. Termin: {weekday}, {time}. Maksymalne saldo: {cap}.",
-		"other": "Nowe głosy co tydzień: {n}. Termin: {weekday}, {time}. Maksymalne saldo: {cap}."
+		"one": "Nowy głos co tydzień: {weekday}, {time}. Limit łącznie z głosami na filmach: {cap}.",
+		"few": "Nowe głosy co tydzień: {n}. Termin: {weekday}, {time}. Limit łącznie z głosami na filmach: {cap}.",
+		"many": "Nowe głosy co tydzień: {n}. Termin: {weekday}, {time}. Limit łącznie z głosami na filmach: {cap}.",
+		"other": "Nowe głosy co tydzień: {n}. Termin: {weekday}, {time}. Limit łącznie z głosami na filmach: {cap}."
 	},
 	"trash.confirmPurgeBody": "Tej czynności nie można cofnąć.",
 	"trash.confirmPurgeButton": "Usuń",
@@ -376,7 +371,7 @@
 	"setup.sources": "Gdzie oglądacie filmy",
 	"setup.sourcesHint": "Separate choices with commas, for example Netflix, Cinema, or Home server.",
 	"setup.startTokens": "Głosy na początek",
-	"setup.tokenCap": "Maksymalna liczba zachowanych głosów",
+	"setup.tokenCap": "Maksymalna liczba głosów na osobę, łącznie z oddanymi",
 	"setup.tokensPerCredit": "Głosy co tydzień",
 	"setup.errorMovieKeys": "Wprowadź prawidłowy klucz API TMDB.",
 	"setup.getOmdbKey": "Get an OMDb key",

@@ -334,9 +334,10 @@ test('the More page links to the project and carries its signature', async ({ pa
 	await expect(repository).toHaveAttribute('target', '_blank');
 	await expect(repository).toHaveAttribute('rel', 'noreferrer');
 
-	const creditNote = page.getByText('Get one new vote every Sunday at 8:00 AM, up to a balance of 5.', {
-		exact: true
-	});
+	const creditNote = page.getByText(
+		'Get one new vote every Sunday at 8:00 AM, up to 5 in total, including votes on movies.',
+		{ exact: true }
+	);
 	await expect(creditNote).toBeVisible();
 	await expect(creditNote).toHaveCSS('text-align', 'center');
 

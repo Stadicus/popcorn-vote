@@ -122,8 +122,8 @@
 	"movie.confirmDeleteButton": "Löschen",
 	"movie.confirmDeleteTitle": "Vorschlag löschen?",
 	"movie.confirmDeleteTokens": {
-		"one": "Die Stimme geht an die abstimmende Person zurück, bis zum Limit von {cap}. Was über das Limit geht, verfällt; lösche den Film gegebenenfalls später.",
-		"other": "Die {n} Stimmen gehen an die Abstimmenden zurück, jeweils bis zum Limit von {cap}. Was über das Limit geht, verfällt; lösche den Film gegebenenfalls später."
+		"one": "Die Stimme geht an die abstimmende Person zurück.",
+		"other": "Die {n} Stimmen gehen an die Abstimmenden zurück."
 	},
 	"movie.confirmPickBlocked": "Auf diesen Film gibt es Stimmen von {names}. Nur, wenn alle da sind.",
 	"movie.confirmPickBody": "Das überspringt die Abstimmung.",
@@ -239,13 +239,10 @@
 	"stars.label": "{value} Sterne",
 	"stars.none": "Noch keine Bewertung",
 	"stars.value": "{value} von 5 Sternen",
-	"token.capReached": {
-		"one": "Dein Guthaben ist voll. Setze eine Stimme ein, sonst verfällt die nächste am {weekday}.",
-		"other": "Dein Guthaben ist voll. Setze eine Stimme ein, sonst verfallen die nächsten {n} am {weekday}."
-	},
+	"token.capReached": "Stimmenlimit erreicht ({cap}). Neue Stimmen gibt es, sobald ein Film mit deinen Stimmen geschaut ist.",
 	"token.credit": {
-		"one": "Jeden {weekday} um {time} Uhr kommt eine neue Stimme dazu, bis zu einem Guthaben von {cap}.",
-		"other": "Jeden {weekday} um {time} Uhr kommen {n} neue Stimmen dazu, bis zu einem Guthaben von {cap}."
+		"one": "Jeden {weekday} um {time} Uhr kommt eine neue Stimme dazu, bis insgesamt {cap}, gesetzte Stimmen mitgezählt.",
+		"other": "Jeden {weekday} um {time} Uhr kommen {n} neue Stimmen dazu, bis insgesamt {cap}, gesetzte Stimmen mitgezählt."
 	},
 	"trash.confirmPurgeBody": "Das kann nicht rückgängig gemacht werden.",
 	"trash.confirmPurgeButton": "Entfernen",
@@ -362,7 +359,7 @@
 	"setup.sources": "Wo schaust du Filme?",
 	"setup.sourcesHint": "Durch Kommas trennen, zum Beispiel Netflix, Kino oder Heimserver.",
 	"setup.startTokens": "Stimmen zum Start",
-	"setup.tokenCap": "Maximal ansparbare Stimmen",
+	"setup.tokenCap": "Maximale Stimmen pro Person, gesetzte mitgezählt",
 	"setup.tokensPerCredit": "Stimmen pro Woche",
 	"setup.errorMovieKeys": "Bitte einen gültigen TMDB-API-Schlüssel eingeben.",
 	"setup.getOmdbKey": "OMDb-Schlüssel anfordern",
