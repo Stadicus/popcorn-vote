@@ -251,7 +251,10 @@ test('a suggestion can be attributed to another person', async ({ page }) => {
 
 	const proposer = page.getByLabel('Suggested by');
 	await expect(proposer).toHaveValue('david');
+	// Reloading earlier would abort the request that saves the choice.
+	const saved = page.waitForResponse((response) => response.request().method() === 'PATCH');
 	await proposer.selectOption('carla');
+	expect((await saved).ok()).toBe(true);
 	await page.reload();
 	await expect(page.getByLabel('Suggested by')).toHaveValue('carla');
 });
