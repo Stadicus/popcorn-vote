@@ -3,6 +3,7 @@ import { createDb, type DB } from './db';
 import type { AppConfig } from './config';
 import {
 	ensureBalances,
+	trimBalancesOnce,
 	creditOnce,
 	getBalance,
 	stake,
@@ -120,6 +121,12 @@ describe('starting balance', () => {
 });
 
 describe('token credit', () => {
+	it('never starts anybody above the cap', () => {
+		const fresh = createDb(':memory:');
+		ensureBalances(fresh, { ...config, tokenStart: 9 });
+		expect(getBalance(fresh, 'anna')).toBe(5);
+	});
+
 	it('credits one token to every person', () => {
 		creditOnce(db, config);
 		expect(getBalance(db, 'anna')).toBe(1);
@@ -133,12 +140,35 @@ describe('token credit', () => {
 		expect(getBalance(db, 'ben')).toBe(1);
 	});
 
-	it('does not count tokens on movies towards the balance', () => {
+	it('counts tokens on movies towards the cap', () => {
 		give('anna', 5);
 		const movie = addMovie('Film', 'anna');
 		stake(db, config, 'anna', movie, 1); // 4 free, 1 on the film
 		creditOnce(db, config);
+		expect(getBalance(db, 'anna')).toBe(4);
+	});
+
+	it('never lets placing every week and taking back exceed the cap', () => {
+		const movie = addMovie('Film', 'anna');
+		for (let week = 0; week < 12; week++) {
+			creditOnce(db, config);
+			while (getBalance(db, 'anna') > 0) stake(db, config, 'anna', movie, 1);
+		}
+		for (let i = 0; i < 5; i++) stake(db, config, 'anna', movie, -1);
+		expect(() => stake(db, config, 'anna', movie, -1)).toThrow('rule.noTokenOfYours');
 		expect(getBalance(db, 'anna')).toBe(5);
+	});
+
+	it('counts tokens on a pending winner until it is watched', () => {
+		give('anna', 5);
+		const movie = addMovie('Film', 'anna');
+		for (let i = 0; i < 2; i++) stake(db, config, 'anna', movie, 1);
+		evaluate(db, config, 'anna');
+		creditOnce(db, config);
+		expect(getBalance(db, 'anna')).toBe(3); // a revert would hand the two back
+		confirmWatched(db, config, 'anna');
+		creditOnce(db, config);
+		expect(getBalance(db, 'anna')).toBe(4);
 	});
 
 	it('credits the configured amount', () => {
@@ -156,9 +186,32 @@ describe('token credit', () => {
 	});
 
 	it('leaves a balance above the cap untouched', () => {
-		give('anna', 7); // for instance by taking tokens back after a rule change
+		give('anna', 7); // for instance after the cap was lowered
 		creditOnce(db, { ...config, tokenAmount: 3 });
 		expect(getBalance(db, 'anna')).toBe(7);
+	});
+});
+
+describe('trimming balances from before the total cap', () => {
+	it('cuts free tokens until free plus placed fits, and leaves placed ones', () => {
+		const a = addMovie('A', 'anna');
+		give('anna', 3);
+		for (let i = 0; i < 3; i++) stake(db, config, 'anna', a, 1);
+		give('anna', 5); // 5 free, 3 placed
+		give('ben', 7);
+		for (let i = 0; i < 7; i++) stake(db, config, 'ben', a, 1);
+		give('ben', 2); // 2 free, 7 placed
+		trimBalancesOnce(db, config);
+		expect(getBalance(db, 'anna')).toBe(2);
+		expect(getBalance(db, 'ben')).toBe(0);
+		expect(standings(db)[0].tokens).toBe(10);
+	});
+
+	it('runs only once, so a lower cap later takes nothing away', () => {
+		give('anna', 5);
+		trimBalancesOnce(db, config);
+		trimBalancesOnce(db, { ...config, tokenCap: 2 });
+		expect(getBalance(db, 'anna')).toBe(5);
 	});
 });
 
@@ -178,15 +231,14 @@ describe('placing and taking back tokens', () => {
 		expect(() => stake(db, config, 'anna', a, 1)).toThrow(RuleError);
 	});
 
-	it('gives tokens taken back immediately and uncapped', () => {
+	it('gives tokens taken back immediately', () => {
 		give('anna', 5);
 		const a = addMovie('A', 'anna');
 		stake(db, config, 'anna', a, 1);
 		stake(db, config, 'anna', a, 1);
-		give('anna', 5); // balance full again, 2 sit on the film
 		stake(db, config, 'anna', a, -1);
 		stake(db, config, 'anna', a, -1);
-		expect(getBalance(db, 'anna')).toBe(7); // taking back is never capped
+		expect(getBalance(db, 'anna')).toBe(5);
 	});
 
 	it('refuses taking back tokens that belong to somebody else', () => {
@@ -660,15 +712,14 @@ describe('deleting and trash', () => {
 		deleteMovie(db, config, 'anna', a);
 	});
 
-	it('gives tokens back to their owners, capped at five', () => {
+	it('gives every token back to its owner', () => {
 		give('anna', 4);
-		give('ben', 4);
+		give('ben', 5);
 		const a = addMovie('A', 'anna');
 		for (let i = 0; i < 4; i++) stake(db, config, 'ben', a, 1);
-		give('ben', 4); // Ben has 4 free again plus 4 on the film
 		stake(db, config, 'anna', a, 1);
 		deleteMovie(db, config, 'anna', a);
-		expect(getBalance(db, 'ben')).toBe(5); // 4 + 4 → capped at 5
+		expect(getBalance(db, 'ben')).toBe(5); // 1 + 4 back
 		expect(getBalance(db, 'anna')).toBe(4); // 3 + 1 back
 	});
 

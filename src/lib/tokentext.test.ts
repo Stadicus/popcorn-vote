@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { translator } from './i18n/translate';
-import { capReachedSentence, creditSentence, hourName, weekdayName } from './tokentext';
+import { creditSentence, hourName, weekdayName } from './tokentext';
 
 const de = translator('de');
 const en = translator('en');
@@ -26,31 +26,19 @@ describe('credit sentences', () => {
 
 	it('names a single vote in the singular', () => {
 		expect(creditSentence(de, 'de', { amount: 1, weekday: 0, hour: 8, cap: 5 })).toBe(
-			'Jeden Sonntag um 8:00 Uhr kommt eine neue Stimme dazu, bis zu einem Guthaben von 5.'
+			'Jeden Sonntag um 8:00 Uhr kommt eine neue Stimme dazu, bis insgesamt 5, gesetzte Stimmen mitgezählt.'
 		);
 		expect(creditSentence(en, 'en', { amount: 1, weekday: 0, hour: 8, cap: 5 })).toBe(
-			'Get one new vote every Sunday at 8:00 AM, up to a balance of 5.'
+			'Get one new vote every Sunday at 8:00 AM, up to 5 in total, including votes on movies.'
 		);
 	});
 
 	it('names several votes with a number', () => {
 		expect(creditSentence(de, 'de', { amount: 3, weekday: 6, hour: 18, cap: 8 })).toBe(
-			'Jeden Samstag um 18:00 Uhr kommen 3 neue Stimmen dazu, bis zu einem Guthaben von 8.'
+			'Jeden Samstag um 18:00 Uhr kommen 3 neue Stimmen dazu, bis insgesamt 8, gesetzte Stimmen mitgezählt.'
 		);
 		expect(creditSentence(en, 'en', { amount: 3, weekday: 6, hour: 18, cap: 8 })).toBe(
-			'Get 3 new votes every Saturday at 6:00 PM, up to a balance of 8.'
-		);
-	});
-
-	it('matches the full-balance notice to the amount', () => {
-		expect(capReachedSentence(de, 'de', { amount: 1, weekday: 3, hour: 8, cap: 5 })).toContain(
-			'die nächste am Mittwoch'
-		);
-		expect(capReachedSentence(de, 'de', { amount: 2, weekday: 3, hour: 8, cap: 5 })).toContain(
-			'die nächsten 2 am Mittwoch'
-		);
-		expect(capReachedSentence(en, 'en', { amount: 1, weekday: 3, hour: 8, cap: 5 })).toContain(
-			'the next one will be lost on Wednesday'
+			'Get 3 new votes every Saturday at 6:00 PM, up to 8 in total, including votes on movies.'
 		);
 	});
 });

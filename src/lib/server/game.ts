@@ -10,7 +10,7 @@ import {
 	type NightStanding,
 	type StakeCount
 } from '$lib/standings';
-import type { DB } from './db';
+import { type DB, metaGet, metaSet } from './db';
 import type { AppConfig } from './config';
 import { clearTonightAbsent, setTonightAbsent } from './tonight';
 
@@ -78,16 +78,53 @@ function now(): string {
 
 // --- People and balances -----------------------------------------------------
 
-/** Creates missing balances; new people start with the configured starting balance. */
+/**
+ * Creates missing balances; new people start with the configured starting
+ * balance, but never above the cap.
+ */
 export function ensureBalances(db: DB, config: AppConfig): void {
 	const insert = db.prepare('INSERT OR IGNORE INTO balances (person_id, free_tokens) VALUES (?, ?)');
-	for (const m of config.members) insert.run(m.id, config.tokenStart);
+	const start = Math.min(config.tokenStart, config.tokenCap);
+	for (const m of config.members) insert.run(m.id, start);
 }
 
 export function getBalance(db: DB, personId: string): number {
 	const row = db.prepare('SELECT free_tokens FROM balances WHERE person_id = ?').get(personId) as
 		{ free_tokens: number } | undefined;
 	return row?.free_tokens ?? 0;
+}
+
+/**
+ * Tokens on movies: those on the list and those on a pending winner. The latter
+ * count until the movie is watched, because reverting the win hands them back.
+ */
+export function getPlaced(db: DB, personId: string): number {
+	const row = db
+		.prepare('SELECT COALESCE(SUM(count), 0) AS placed FROM stakes WHERE person_id = ?')
+		.get(personId) as { placed: number };
+	return row.placed;
+}
+
+const TRIMMED_META_KEY = 'balances_trimmed_to_total_cap';
+
+/**
+ * Until v1.4.0 the cap covered free tokens only, so placing them every week
+ * piled up more than the cap in total. Runs once per database: free tokens are
+ * cut until free plus placed fits, placed tokens are never touched. Only once,
+ * because lowering the cap later must not take anything from anybody.
+ */
+export function trimBalancesOnce(db: DB, config: AppConfig): void {
+	const tx = db.transaction(() => {
+		if (metaGet(db, TRIMMED_META_KEY)) return;
+		const update = db.prepare('UPDATE balances SET free_tokens = ? WHERE person_id = ?');
+		for (const m of config.members) {
+			const free = getBalance(db, m.id);
+			const allowed = Math.max(0, config.tokenCap - getPlaced(db, m.id));
+			if (free > allowed) update.run(allowed, m.id);
+		}
+		metaSet(db, TRIMMED_META_KEY, now());
+	});
+	tx();
 }
 
 function addToBalance(db: DB, personId: string, delta: number): void {
@@ -98,21 +135,19 @@ function addToBalance(db: DB, personId: string, delta: number): void {
 }
 
 /**
- * One weekly credit: everyone with fewer than `cap` free tokens gets
- * `tokenAmount` added, up to the cap at most.
+ * One weekly credit: everyone gets `tokenAmount` added, as far as their free and
+ * placed tokens together stay within the cap.
  *
  * A partial credit rather than all-or-nothing: whoever sits at `cap` minus one
  * gets exactly one of three tokens, the other two expire. Whoever is above the
- * cap through taking tokens back is left untouched by the WHERE clause, there
- * any credit would be a reward for hoarding.
+ * cap, for instance after it was lowered, keeps what they have.
  */
 export function creditOnce(db: DB, config: AppConfig): void {
 	ensureBalances(db, config);
-	const update = db.prepare(
-		'UPDATE balances SET free_tokens = MIN(free_tokens + ?, ?) WHERE person_id = ? AND free_tokens < ?'
-	);
 	for (const m of config.members) {
-		update.run(config.tokenAmount, config.tokenCap, m.id, config.tokenCap);
+		const room = config.tokenCap - getBalance(db, m.id) - getPlaced(db, m.id);
+		const credit = Math.min(config.tokenAmount, room);
+		if (credit > 0) addToBalance(db, m.id, credit);
 	}
 }
 
@@ -157,7 +192,8 @@ export function stake(db: DB, config: AppConfig, personId: string, movieId: numb
 					personId
 				);
 			}
-			// Taking back is deliberately never capped (see specification 11.2).
+			// Never capped: a placed token already counts towards the cap, so taking it
+			// back does not change the total.
 			addToBalance(db, personId, 1);
 		}
 	});
@@ -491,12 +527,10 @@ export function deleteMovie(db: DB, config: AppConfig, actor: string, movieId: n
 			person_id: string;
 			count: number;
 		}[];
-		// Tokens back to their owners, capped at the limit. Whoever is already above
-		// the cap (through taking tokens back) stays unchanged.
-		const refund = db.prepare(
-			'UPDATE balances SET free_tokens = MAX(free_tokens, MIN(?, free_tokens + ?)) WHERE person_id = ?'
-		);
-		for (const s of stakesRows) refund.run(config.tokenCap, s.count, s.person_id);
+		// Tokens back to their owners, all of them: they counted towards the cap
+		// while they were placed, so the total stays the same.
+		const refund = db.prepare('UPDATE balances SET free_tokens = free_tokens + ? WHERE person_id = ?');
+		for (const s of stakesRows) refund.run(s.count, s.person_id);
 		db.prepare('DELETE FROM stakes WHERE movie_id = ?').run(movieId);
 		db.prepare(
 			"UPDATE movies SET status = 'trashed', deleted_at = ?, deleted_by = ?, trash_stakes = ? WHERE id = ?"

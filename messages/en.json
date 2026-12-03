@@ -122,8 +122,8 @@
 	"movie.confirmDeleteButton": "Delete",
 	"movie.confirmDeleteTitle": "Delete suggestion?",
 	"movie.confirmDeleteTokens": {
-		"one": "The vote returns to its owner, up to a balance of {cap}. Anything over the limit is lost, so you may want to delete it later.",
-		"other": "The {n} votes return to their owners, up to a balance of {cap} each. Anything over the limit is lost, so you may want to delete it later."
+		"one": "The vote returns to its owner.",
+		"other": "The {n} votes return to their owners."
 	},
 	"movie.confirmPickBlocked": "{names} voted for this movie. Not without them.",
 	"movie.confirmPickBody": "This skips the vote.",
@@ -239,13 +239,10 @@
 	"stars.label": "{value} stars",
 	"stars.none": "No rating yet",
 	"stars.value": "{value} out of 5 stars",
-	"token.capReached": {
-		"one": "Your balance is full. Spend a vote or the next one will be lost on {weekday}.",
-		"other": "Your balance is full. Spend a vote or the next {n} will be lost on {weekday}."
-	},
+	"token.capReached": "Vote limit reached ({cap}). New votes come once a movie with your votes on it has been watched.",
 	"token.credit": {
-		"one": "Get one new vote every {weekday} at {time}, up to a balance of {cap}.",
-		"other": "Get {n} new votes every {weekday} at {time}, up to a balance of {cap}."
+		"one": "Get one new vote every {weekday} at {time}, up to {cap} in total, including votes on movies.",
+		"other": "Get {n} new votes every {weekday} at {time}, up to {cap} in total, including votes on movies."
 	},
 	"trash.confirmPurgeBody": "This cannot be undone.",
 	"trash.confirmPurgeButton": "Remove",
@@ -362,7 +359,7 @@
 	"setup.sources": "Where you watch films",
 	"setup.sourcesHint": "Separate choices with commas, for example Netflix, Cinema, or Home server.",
 	"setup.startTokens": "Votes to start with",
-	"setup.tokenCap": "Maximum saved votes",
+	"setup.tokenCap": "Maximum votes per person, including placed ones",
 	"setup.tokensPerCredit": "Votes each week",
 	"setup.errorMovieKeys": "Enter a valid TMDB API key.",
 	"setup.getOmdbKey": "Get an OMDb key",

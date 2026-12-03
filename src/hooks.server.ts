@@ -2,7 +2,7 @@ import { error, json, redirect, type Handle, type HandleServerError } from '@sve
 import { building } from '$app/environment';
 import { loadConfig } from '$lib/server/config';
 import { getDb } from '$lib/server/db';
-import { ensureBalances } from '$lib/server/game';
+import { ensureBalances, trimBalancesOnce } from '$lib/server/game';
 import { startScheduler } from '$lib/server/schedule';
 import { seedDemoMovies } from '$lib/server/demo';
 import { log } from '$lib/server/log';
@@ -17,6 +17,7 @@ if (!building) {
 	const config = loadConfig();
 	const db = getDb();
 	ensureBalances(db, config);
+	trimBalancesOnce(db, config);
 	startScheduler(db, config);
 	// Only for test instances (PV_DEMO_DATA) and only when the movie list is
 	// empty. Runs alongside, so that the movie database does not hold up the

@@ -350,7 +350,7 @@
 >
 	{t('movie.confirmDeleteBody')}
 	{#if movie.tokens > 0}
-		{t('movie.confirmDeleteTokens', { n: movie.tokens, cap: data.tokenCap })}
+		{t('movie.confirmDeleteTokens', { n: movie.tokens })}
 	{/if}
 </ConfirmDialog>
 

@@ -8,7 +8,7 @@ export interface TokenPlan {
 	weekday: number;
 	/** Whole hour, 0–23. */
 	hour: number;
-	/** Cap on unused tokens. */
+	/** Cap on free and placed tokens together. */
 	cap: number;
 }
 
@@ -32,7 +32,7 @@ export function hourName(locale: Locale, hour: number): string {
 	}).format(new Date(ANCHOR_SUNDAY + h * 3_600_000));
 }
 
-/** "Every Sunday at 8:00 AM there is one new vote, up to 5 in reserve." */
+/** "Get one new vote every Sunday at 8:00 AM, up to 5 in total, …" */
 export function creditSentence(t: Translate, locale: Locale, plan: TokenPlan): string {
 	return t('token.credit', {
 		n: plan.amount,
@@ -40,9 +40,4 @@ export function creditSentence(t: Translate, locale: Locale, plan: TokenPlan): s
 		time: hourName(locale, plan.hour),
 		cap: plan.cap
 	});
-}
-
-/** Notice when the balance is full: the next credit would be lost. */
-export function capReachedSentence(t: Translate, locale: Locale, plan: TokenPlan): string {
-	return t('token.capReached', { n: plan.amount, weekday: weekdayName(locale, plan.weekday) });
 }

@@ -13,7 +13,8 @@ const config = {
 		{ id: 'anna', name: 'Anna', color: '#e63946', emoji: '' },
 		{ id: 'ben', name: 'Ben', color: '#457b9d', emoji: '' }
 	],
-	tokenStart: 0
+	tokenStart: 0,
+	tokenCap: 5
 };
 
 let db: DB;
@@ -39,7 +40,7 @@ function addMovie(title: string, proposedBy: string): number {
 
 beforeEach(() => {
 	db = createDb(':memory:');
-	ensureBalances(db, { ...config, tokenStart: 3 } as never);
+	ensureBalances(db, { ...config, tokenStart: 3, tokenCap: 5 } as never);
 });
 
 describe('/api/free-pick', () => {
