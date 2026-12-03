@@ -111,8 +111,9 @@ it, none is golden. Gold means "in the lead" throughout the app – the film
 already confirmed for the evening, by contrast, carries the orange accent
 colour, since nothing about it can change any more.
 
-At the top you can see your own balance of free votes. Once it is full
-(five), a hint appears so that Sunday's vote does not expire by accident. A
+At the top you can see your own balance of free votes. Once your free and
+placed votes together reach the limit (five), the film list says so: new votes
+come after a film with your votes on it has been watched. A
 tap on your own name opens the person picker; it shows, next to each person,
 how many free votes they currently have. Like every dialogue in the app, it
 also closes with a click outside it, without changing anything.
@@ -764,7 +765,7 @@ person.
 
 **Adding a person:** write a new block into the members list and restart
 the container. The person starts with the opening balance of three votes
-(`token.start`) and gets their credit from the following Sunday.
+(`token.start`, never more than the cap) and gets their credit from the following Sunday.
 
 **Removing a person:** delete the block from the list and restart the
 container. Their votes expire, their suggestions and ratings remain

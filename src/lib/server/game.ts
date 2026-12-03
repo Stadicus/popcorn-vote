@@ -12,6 +12,7 @@ import {
 } from '$lib/standings';
 import { type DB, metaGet, metaSet } from './db';
 import type { AppConfig } from './config';
+import { log } from './log';
 import { clearTonightAbsent, setTonightAbsent } from './tonight';
 
 /**
@@ -117,11 +118,16 @@ export function trimBalancesOnce(db: DB, config: AppConfig): void {
 	const tx = db.transaction(() => {
 		if (metaGet(db, TRIMMED_META_KEY)) return;
 		const update = db.prepare('UPDATE balances SET free_tokens = ? WHERE person_id = ?');
+		let removed = 0;
 		for (const m of config.members) {
 			const free = getBalance(db, m.id);
 			const allowed = Math.max(0, config.tokenCap - getPlaced(db, m.id));
-			if (free > allowed) update.run(allowed, m.id);
+			if (free > allowed) {
+				update.run(allowed, m.id);
+				removed += free - allowed;
+			}
 		}
+		if (removed > 0) log.info('Free votes above the limit removed once', { removed, cap: config.tokenCap });
 		metaSet(db, TRIMMED_META_KEY, now());
 	});
 	tx();
