@@ -49,7 +49,8 @@
 	// field has no `value` attribute on purpose: Svelte would reset it to the empty
 	// state on startup and lose them.
 	onMount(() => {
-		if (pinInput?.value) typePin(pinInput);
+		// During a lock they would only be refused, and the field is about to close.
+		if (pinInput?.value && data.waitSeconds <= 0) typePin(pinInput);
 	});
 
 	$effect(() => {

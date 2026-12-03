@@ -297,8 +297,11 @@ test('the language switcher on the PIN page changes the interface', async ({ pag
 		{ code: 'de', title: 'PIN eingeben' }
 	];
 	for (const { code, title } of languages) {
-		await page.locator('.lang select').selectOption(code);
-		await expect(page).toHaveTitle(title);
+		// A choice made before the page is interactive is lost, so choose again.
+		await expect(async () => {
+			await page.locator('.lang select').selectOption(code);
+			await expect(page).toHaveTitle(title, { timeout: 2000 });
+		}).toPass();
 		// Not just the text: this is what a screen reader picks its voice from.
 		await expect(page.locator('html')).toHaveAttribute('lang', code);
 		await expect(page.locator('html')).toHaveAttribute('dir', code === 'ar' ? 'rtl' : 'ltr');
@@ -530,18 +533,6 @@ test('the evening is the same on the television and after a reload', async ({ pa
 	await expect(page.locator('.board li', { hasText: 'Shared-Two' })).toContainText('1 🍿');
 });
 
-// Has to go last: the failed attempts lock the IP for the following seconds.
-test('a wrong PIN leads to a rising wait', async ({ page }) => {
-	await page.goto('/pin');
-	for (let attempt = 0; attempt < 3; attempt++) {
-		for (const digit of ['9', '9', '9', '9']) {
-			await page.getByRole('button', { name: digit, exact: true }).click();
-		}
-		await page.waitForTimeout(300);
-	}
-	await expect(page.getByText(/Next attempt in \d+ seconds?/)).toBeVisible();
-});
-
 // Arabic runs from right to left, but a Latin title inside it keeps its own
 // order: "Movie (2019)" must not turn into ")Movie (2019".
 test('Arabic lays the interface out from right to left', async ({ page }) => {
@@ -579,4 +570,16 @@ test('Arabic lays the interface out from right to left', async ({ page }) => {
 	// component rule has to lose against the Arabic override.
 	await page.goto('/archive');
 	await expect(page.locator('.wrap').first()).toHaveCSS('letter-spacing', /^(0px|normal)$/);
+});
+
+// Has to go last: the failed attempts lock the IP for the following seconds.
+test('a wrong PIN leads to a rising wait', async ({ page }) => {
+	await page.goto('/pin');
+	for (let attempt = 0; attempt < 3; attempt++) {
+		for (const digit of ['9', '9', '9', '9']) {
+			await page.getByRole('button', { name: digit, exact: true }).click();
+		}
+		await page.waitForTimeout(300);
+	}
+	await expect(page.getByText(/Next attempt in \d+ seconds?/)).toBeVisible();
 });
