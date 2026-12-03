@@ -1,5 +1,34 @@
 # Changelog
 
+## v1.5.0 Arabic, right to left
+
+- Added Arabic as the tenth interface language, and with it the first
+  right-to-left layout. The whole interface mirrors: menus, cards, the TV
+  board, the setup. Film titles and names in Latin letters stay readable inside
+  Arabic sentences, numbers use Western digits, and the PIN pad keeps its
+  left-to-right order.
+- Made the setup follow a language switch. Changing the language in the open
+  setup now also moves the movie language, the fallback, the age-rating
+  country and the trailer languages to the new language's defaults, except
+  those changed by hand. Before, they stayed on the language the setup was
+  opened in. Arabic starts with Arabic film data and US age ratings, because
+  the film database has none for Saudi Arabia, the Emirates or Egypt.
+- Made lists in the configuration and the setup accept the Arabic comma, so
+  sources, members and trailer languages typed on an Arabic keyboard are split
+  as expected.
+- Added an Arabic edition of the project website.
+- Asked for help with the Arabic texts: no native speaker has read them yet.
+  Corrections are welcome as an issue or a pull request.
+- Made the vote limit count free and placed votes together. Before, the weekly
+  credit looked at free votes only: placing them every week and taking them all
+  back later left somebody with far more than the limit. New votes now come
+  once a movie with your votes on it has been watched. **The first start after
+  the update removes free votes above the limit once;** votes on movies stay.
+  Deleting a suggestion now returns every vote on it.
+- Moved to SvelteKit 3 and updated all dependencies. Tabs that stay open during
+  the update may show an error on plain HTTP until they are reloaded.
+- Kept PIN digits typed before the page has finished loading.
+
 ## v1.4.0 Movie night when somebody is out
 
 - Added a movie night for the evenings when somebody is out. Before the reveal,
