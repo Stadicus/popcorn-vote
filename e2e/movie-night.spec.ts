@@ -1,4 +1,4 @@
-import { test, expect, type Page } from '@playwright/test';
+import { test, expect, type Page } from './fixtures';
 import { readFileSync } from 'node:fs';
 
 // The About page prints the version vite compiled in, which comes from
@@ -297,11 +297,8 @@ test('the language switcher on the PIN page changes the interface', async ({ pag
 		{ code: 'de', title: 'PIN eingeben' }
 	];
 	for (const { code, title } of languages) {
-		// A choice made before the page is interactive is lost, so choose again.
-		await expect(async () => {
-			await page.locator('.lang select').selectOption(code);
-			await expect(page).toHaveTitle(title, { timeout: 2000 });
-		}).toPass();
+		await page.locator('.lang select').selectOption(code);
+		await expect(page).toHaveTitle(title);
 		// Not just the text: this is what a screen reader picks its voice from.
 		await expect(page.locator('html')).toHaveAttribute('lang', code);
 		await expect(page.locator('html')).toHaveAttribute('dir', code === 'ar' ? 'rtl' : 'ltr');

@@ -38,6 +38,11 @@
 	// matter which page you happen to be on.
 	onMount(() => install.listen());
 
+	// Server-rendered buttons do nothing until this point; the e2e tests wait for it.
+	onMount(() => {
+		document.documentElement.dataset.interactive = '';
+	});
+
 	const me = $derived(data.members.find((m: { id: string }) => m.id === data.personId) ?? null);
 	const needsPick = $derived(data.personId === null);
 
