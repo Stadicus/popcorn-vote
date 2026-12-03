@@ -16,7 +16,7 @@ services:
       PROXY_AUTH_ADD: "false"
 
   main:
-    image: ghcr.io/stadicus/popcorn-vote:1.4.0@sha256:eb9e21d87780a45900bebaff5ea887d6d585bcb91e52aff96b79be3bb7d2b7c6
+    image: ghcr.io/stadicus/popcorn-vote:1.5.0@sha256:aefdea25d9d9a999970fea3432611c584b79069dcf0005cbc6f1d780f1cb7a43
     # umbreld clones the app store with `chown -R 1000:1000` and copies the
     # package into app-data with `rsync --archive`, so the committed `data/`
     # directory arrives owned by 1000:1000 (umbrel:umbrel). That is the image's
