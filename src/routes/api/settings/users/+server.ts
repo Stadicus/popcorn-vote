@@ -1,8 +1,8 @@
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { hashPin } from '$lib/server/auth';
-import { replaceUsers, storedUsers } from '$lib/server/config-service';
-import { loginIdentifierTaken, requireAdmin } from '$lib/server/settings';
+import { hashPin } from '#lib/server/auth.ts';
+import { replaceUsers, storedUsers } from '#lib/server/config-service.ts';
+import { loginIdentifierTaken, requireAdmin } from '#lib/server/settings.ts';
 
 export const POST: RequestHandler = async (event) => {
 	requireAdmin(event);

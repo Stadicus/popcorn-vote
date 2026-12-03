@@ -1,7 +1,7 @@
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { handled, requirePerson } from '$lib/server/api';
-import { reproposeFromArchive } from '$lib/server/game';
+import { handled, requirePerson } from '#lib/server/api.ts';
+import { reproposeFromArchive } from '#lib/server/game.ts';
 
 export const POST: RequestHandler = ({ params, locals }) =>
 	handled(locals, async () => {

@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { RequestEvent } from './$types';
-import { createDb, type DB } from '$lib/server/db';
-import { translator } from '$lib/i18n/translate';
+import { createDb, type DB } from '#lib/server/db.ts';
+import { translator } from '#lib/i18n/translate.ts';
 
 const { parseImportCsv, findDuplicates, searchMovies, fetchDetails, warn, info } = vi.hoisted(() => ({
 	parseImportCsv: vi.fn(),
@@ -12,13 +12,13 @@ const { parseImportCsv, findDuplicates, searchMovies, fetchDetails, warn, info }
 	info: vi.fn()
 }));
 
-vi.mock('$lib/server/csv', () => ({ parseImportCsv }));
-vi.mock('$lib/server/game', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/server/game')>()),
+vi.mock('#lib/server/csv.ts', () => ({ parseImportCsv }));
+vi.mock('#lib/server/game.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/server/game.ts')>()),
 	findDuplicates
 }));
-vi.mock('$lib/server/tmdb', () => ({ searchMovies, fetchDetails }));
-vi.mock('$lib/server/log', () => ({ log: { warn, info } }));
+vi.mock('#lib/server/tmdb.ts', () => ({ searchMovies, fetchDetails }));
+vi.mock('#lib/server/log.ts', () => ({ log: { warn, info } }));
 
 import { POST } from './+server';
 

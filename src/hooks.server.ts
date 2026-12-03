@@ -1,17 +1,18 @@
-import { error, json, redirect, type Handle, type HandleServerError } from '@sveltejs/kit';
-import { building } from '$app/environment';
-import { loadConfig } from '$lib/server/config';
-import { getDb } from '$lib/server/db';
-import { ensureBalances, trimBalancesOnce } from '$lib/server/game';
-import { startScheduler } from '$lib/server/schedule';
-import { seedDemoMovies } from '$lib/server/demo';
-import { log } from '$lib/server/log';
-import { AUTH_COOKIE, authenticatedUser, cookieValue, userCookieValue } from '$lib/server/auth';
-import { authCookie as authCookieOptions, deviceCookie } from '$lib/server/cookies';
-import { logFailure, shortPath } from '$lib/server/api';
-import { direction, LANG_COOKIE, resolveLocale } from '$lib/i18n/locales';
-import { translator } from '$lib/i18n/translate';
-import { authenticationMissing, pristineForSetup } from '$lib/server/setup';
+import { error, json, redirect } from '@sveltejs/kit';
+import type { Handle, HandleServerError } from '@sveltejs/kit/hooks';
+import { building } from '$app/env';
+import { loadConfig } from '#lib/server/config.ts';
+import { getDb } from '#lib/server/db.ts';
+import { ensureBalances, trimBalancesOnce } from '#lib/server/game.ts';
+import { startScheduler } from '#lib/server/schedule.ts';
+import { seedDemoMovies } from '#lib/server/demo.ts';
+import { log } from '#lib/server/log.ts';
+import { AUTH_COOKIE, authenticatedUser, cookieValue, userCookieValue } from '#lib/server/auth.ts';
+import { authCookie as authCookieOptions, deviceCookie } from '#lib/server/cookies.ts';
+import { logFailure, shortPath } from '#lib/server/api.ts';
+import { direction, LANG_COOKIE, resolveLocale } from '#lib/i18n/locales.ts';
+import { translator } from '#lib/i18n/translate.ts';
+import { authenticationMissing, pristineForSetup } from '#lib/server/setup.ts';
 
 if (!building) {
 	const config = loadConfig();
@@ -37,10 +38,10 @@ if (!building) {
 // the known list of languages, holds no server state and gives nothing away .
 // the same class as /api/pin itself.
 // /robots.txt, /manifest.webmanifest, /service-worker.js and /offline.html are
-// files under static/: adapter-node serves them ahead of this hook (sirv, then
-// prerendered routes, then SSR), so this guard never actually runs for them in
-// production. They are listed here only so `handle` behaves the same way in
-// `vite dev`, which has no such static layer in front of it.
+// files under static/: adapter-node serves them ahead of this hook, so this guard
+// never actually runs for them in production. They are listed here only so
+// `handle` behaves the same way in `vite dev`, which has no such static layer in
+// front of it.
 const OPEN_PATHS = new Set([
 	'/pin',
 	'/setup',
@@ -152,7 +153,7 @@ export const handle: Handle = async ({ event, resolve }) => {
 			html.replace('lang="%lang%"', `lang="${locale}"`).replace('dir="%dir%"', `dir="${direction(locale)}"`)
 	});
 	// Security headers for public operation; SvelteKit sets the CSP
-	// (svelte.config.js) including nonces for our own inline scripts.
+	// (vite.config.ts) including nonces for our own inline scripts.
 	response.headers.set('X-Content-Type-Options', 'nosniff');
 	response.headers.set('Referrer-Policy', 'no-referrer');
 	response.headers.set('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
@@ -181,7 +182,10 @@ export const handle: Handle = async ({ event, resolve }) => {
  * report from the family ("it said 4f2a") to a line in the log, and eight hex
  * characters are enough for that within one container life.
  */
-export const handleError: HandleServerError = ({ error, event, status, message }) => {
+export const handleError: HandleServerError = ({ kind, error, event }) => {
+	// Thrown on purpose with `error()`, already worded for the reader.
+	if (kind === 'app') return error;
+	const { status, message } = kind === 'unknown' ? { status: 500, message: 'Internal Error' } : error;
 	if (status === 404) return { message };
 
 	const reference = logFailure('Unexpected error while answering a request', status, error, {

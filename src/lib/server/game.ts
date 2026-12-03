@@ -1,6 +1,6 @@
 import crypto from 'node:crypto';
-import type { MessageKey } from '$lib/i18n/catalogues';
-import type { Params } from '$lib/i18n/translate';
+import type { MessageKey } from '#lib/i18n/catalogues.ts';
+import type { Params } from '#lib/i18n/translate.ts';
 import {
 	byTokensThenTitle,
 	nightBoard,
@@ -9,7 +9,7 @@ import {
 	type BlockedMovie,
 	type NightStanding,
 	type StakeCount
-} from '$lib/standings';
+} from '#lib/standings.ts';
 import { type DB, metaGet, metaSet } from './db';
 import type { AppConfig } from './config';
 import { log } from './log';

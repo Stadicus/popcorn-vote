@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { RequestEvent } from './$types';
-import { translator } from '$lib/i18n/translate';
+import { translator } from '#lib/i18n/translate.ts';
 
 const { searchMovies, keyProblem, error } = vi.hoisted(() => ({
 	searchMovies: vi.fn(),
@@ -8,9 +8,9 @@ const { searchMovies, keyProblem, error } = vi.hoisted(() => ({
 	error: vi.fn()
 }));
 
-vi.mock('$lib/server/tmdb', () => ({ searchMovies }));
-vi.mock('$lib/server/keys', () => ({ keyProblem }));
-vi.mock('$lib/server/log', () => ({ log: { error } }));
+vi.mock('#lib/server/tmdb.ts', () => ({ searchMovies }));
+vi.mock('#lib/server/keys.ts', () => ({ keyProblem }));
+vi.mock('#lib/server/log.ts', () => ({ log: { error } }));
 
 import { GET } from './+server';
 

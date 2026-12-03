@@ -1,6 +1,8 @@
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
+import adapter from '@sveltejs/adapter-node';
 import { sveltekit } from '@sveltejs/kit/vite';
+import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
 import { defineConfig } from 'vitest/config';
 
 const { version } = JSON.parse(readFileSync(new URL('package.json', import.meta.url), 'utf8'));
@@ -21,7 +23,25 @@ function localCommit(): string {
 const commit = (process.env.RENDER_GIT_COMMIT || process.env.GITHUB_SHA || localCommit()).slice(0, 7);
 
 export default defineConfig({
-	plugins: [sveltekit()],
+	plugins: [
+		sveltekit({
+			preprocess: vitePreprocess(),
+			adapter: adapter(),
+			csp: {
+				directives: {
+					'default-src': ['self'],
+					'script-src': ['self'],
+					'style-src': ['self', 'unsafe-inline'],
+					'img-src': ['self', 'data:', 'https://image.tmdb.org'],
+					'frame-src': ['https://www.youtube-nocookie.com', 'https://www.youtube.com'],
+					'connect-src': ['self'],
+					'object-src': ['none'],
+					'base-uri': ['self'],
+					'frame-ancestors': ['self']
+				}
+			}
+		})
+	],
 	define: {
 		__APP_VERSION__: JSON.stringify(commit ? `${version}+${commit}` : version)
 	},

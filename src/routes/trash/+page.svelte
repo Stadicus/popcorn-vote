@@ -1,10 +1,10 @@
 <script lang="ts">
-	import { call, errorText } from '$lib/client/api';
-	import ConfirmDialog from '$lib/components/ConfirmDialog.svelte';
-	import Poster from '$lib/components/Poster.svelte';
-	import Toast from '$lib/components/Toast.svelte';
-	import { getI18n, getLocale } from '$lib/i18n/context';
-	import { formatLocale } from '$lib/i18n/locales';
+	import { call, errorText } from '#lib/client/api.ts';
+	import ConfirmDialog from '#lib/components/ConfirmDialog.svelte';
+	import Poster from '#lib/components/Poster.svelte';
+	import Toast from '#lib/components/Toast.svelte';
+	import { getI18n, getLocale } from '#lib/i18n/context.ts';
+	import { formatLocale } from '#lib/i18n/locales.ts';
 
 	let { data } = $props();
 
@@ -86,9 +86,9 @@
 				</div>
 				<div class="row">
 					<button class="btn secondary" onclick={() => restore(entry.id)}>{t('trash.restore')}</button>
-					<button class="btn danger" onclick={() => ((confirmPurge = entry.id), (confirmOpen = true))}
-						>{t('trash.purge')}</button
-					>
+					<button class="btn danger" onclick={() => ((confirmPurge = entry.id), (confirmOpen = true))}>
+						{t('trash.purge')}
+					</button>
 				</div>
 			</div>
 		{/each}

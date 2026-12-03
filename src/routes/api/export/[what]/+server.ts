@@ -1,6 +1,6 @@
 import { error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { archiveCsv, listCsv } from '$lib/server/csv';
+import { archiveCsv, listCsv } from '#lib/server/csv.ts';
 
 export const GET: RequestHandler = async ({ params, locals }) => {
 	let csv: string;

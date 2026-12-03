@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from 'vitest';
 import type { RequestEvent } from './$types';
-import { LANG_COOKIE } from '$lib/i18n/locales';
-import { translator } from '$lib/i18n/translate';
+import { LANG_COOKIE } from '#lib/i18n/locales.ts';
+import { translator } from '#lib/i18n/translate.ts';
 import { POST } from './+server';
 
 // This endpoint is reachable without a PIN (OPEN_PATHS in hooks.server.ts) and

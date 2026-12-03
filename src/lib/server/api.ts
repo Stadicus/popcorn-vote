@@ -1,7 +1,7 @@
 import { json } from '@sveltejs/kit';
 import { getRequestEvent } from '$app/server';
 import { randomUUID } from 'node:crypto';
-import { listNames as joinNames } from '$lib/member';
+import { listNames as joinNames } from '#lib/member.ts';
 import { RuleError } from './game';
 import { log, writes } from './log';
 
@@ -106,10 +106,10 @@ export function parseAbsent(value: unknown): string[] {
 /**
  * Who is not there tonight, for an endpoint whose body is optional.
  *
- * `/api/evaluate` took no body at all until partial nights arrived, and `call()`
- * in `$lib/client/api` sends neither a body nor a content type when it has
- * nothing to send, which `requestJsonObject()` would reject. No content type
- * therefore still means what it always meant: everybody is here.
+ * `/api/evaluate` took no body at all until partial nights arrived, and a caller
+ * from that time sends neither a body nor a content type, which
+ * `requestJsonObject()` would reject. No content type therefore still means what
+ * it always meant: everybody is here.
  *
  * A content type that is present but is not JSON is refused rather than read as
  * "nobody is missing". Somebody who sends a body has something to say, and

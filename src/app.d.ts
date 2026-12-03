@@ -1,8 +1,8 @@
-import type { Locale } from '$lib/i18n/locales';
-import type { Translate } from '$lib/i18n/translate';
-import type { AppConfig } from '$lib/server/config';
-import type { DB } from '$lib/server/db';
-import type { AuthUser } from '$lib/server/auth';
+import type { Locale } from '#lib/i18n/locales.ts';
+import type { Translate } from '#lib/i18n/translate.ts';
+import type { AppConfig } from '#lib/server/config.ts';
+import type { DB } from '#lib/server/db.ts';
+import type { AuthUser } from '#lib/server/auth.ts';
 
 declare global {
 	/** Version from package.json, substituted by Vite at build time (see vite.config.ts). */

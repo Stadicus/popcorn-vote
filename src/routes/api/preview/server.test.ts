@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { RequestEvent } from './$types';
-import { translator } from '$lib/i18n/translate';
+import { translator } from '#lib/i18n/translate.ts';
 
 const { fetchPreview, keyProblem, error } = vi.hoisted(() => ({
 	fetchPreview: vi.fn(),
@@ -8,9 +8,9 @@ const { fetchPreview, keyProblem, error } = vi.hoisted(() => ({
 	error: vi.fn()
 }));
 
-vi.mock('$lib/server/tmdb', () => ({ fetchPreview }));
-vi.mock('$lib/server/keys', () => ({ keyProblem }));
-vi.mock('$lib/server/log', () => ({ log: { error } }));
+vi.mock('#lib/server/tmdb.ts', () => ({ fetchPreview }));
+vi.mock('#lib/server/keys.ts', () => ({ keyProblem }));
+vi.mock('#lib/server/log.ts', () => ({ log: { error } }));
 
 import { GET } from './+server';
 

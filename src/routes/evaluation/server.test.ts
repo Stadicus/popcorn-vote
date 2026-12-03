@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import type { AppConfig } from '$lib/server/config';
-import { createDb, type DB } from '$lib/server/db';
-import { setTonightAbsent } from '$lib/server/tonight';
+import type { AppConfig } from '#lib/server/config.ts';
+import { createDb, type DB } from '#lib/server/db.ts';
+import { setTonightAbsent } from '#lib/server/tonight.ts';
 import { load } from './+page.server';
 
 // Both entrances to the evening have to *read* the shared selection, not just

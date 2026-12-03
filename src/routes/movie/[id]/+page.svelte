@@ -1,16 +1,16 @@
 <script lang="ts">
 	import { untrack } from 'svelte';
 	import { goto } from '$app/navigation';
-	import { call, errorText, redirectIfUnauthorized, type ApiResult } from '$lib/client/api';
-	import { supernova } from '$lib/client/celebrate';
-	import { getI18n, getLocale } from '$lib/i18n/context';
-	import { formatLocale } from '$lib/i18n/locales';
-	import AbsentPicker from '$lib/components/AbsentPicker.svelte';
-	import ConfirmDialog from '$lib/components/ConfirmDialog.svelte';
-	import PersonBadge from '$lib/components/PersonBadge.svelte';
-	import { listNames, unknownMember, type Member } from '$lib/member';
-	import Poster from '$lib/components/Poster.svelte';
-	import Toast from '$lib/components/Toast.svelte';
+	import { call, errorText, redirectIfUnauthorized, type ApiResult } from '#lib/client/api.ts';
+	import { supernova } from '#lib/client/celebrate.ts';
+	import { getI18n, getLocale } from '#lib/i18n/context.ts';
+	import { formatLocale } from '#lib/i18n/locales.ts';
+	import AbsentPicker from '#lib/components/AbsentPicker.svelte';
+	import ConfirmDialog from '#lib/components/ConfirmDialog.svelte';
+	import PersonBadge from '#lib/components/PersonBadge.svelte';
+	import { listNames, unknownMember, type Member } from '#lib/member.ts';
+	import Poster from '#lib/components/Poster.svelte';
+	import Toast from '#lib/components/Toast.svelte';
 
 	let { data } = $props();
 
@@ -215,12 +215,12 @@
 	{/if}
 	{#if movie.status === 'list'}
 		<div class="voterow">
-			<button class="btn secondary" disabled={busy || myStake === 0} onclick={() => vote(-1)}
-				>{t('movie.takeToken')}</button
-			>
-			<button class="btn" disabled={busy || data.balance < 1} onclick={() => vote(1)}
-				>{t('movie.placeToken', { free: data.balance })}</button
-			>
+			<button class="btn secondary" disabled={busy || myStake === 0} onclick={() => vote(-1)}>
+				{t('movie.takeToken')}
+			</button>
+			<button class="btn" disabled={busy || data.balance < 1} onclick={() => vote(1)}>
+				{t('movie.placeToken', { free: data.balance })}
+			</button>
 		</div>
 	{/if}
 </div>
@@ -302,9 +302,9 @@
 			</button>
 		{/each}
 	{:else}
-		<button class="btn secondary" onclick={() => ((linkQuery = movie.title), (linking = true))}
-			>{t('movie.findMatch')}</button
-		>
+		<button class="btn secondary" onclick={() => ((linkQuery = movie.title), (linking = true))}>
+			{t('movie.findMatch')}
+		</button>
 	{/if}
 {/if}
 

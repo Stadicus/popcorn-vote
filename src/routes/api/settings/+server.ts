@@ -1,8 +1,8 @@
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { updateSettings } from '$lib/server/config-service';
-import { loadConfig } from '$lib/server/config';
-import { publicSettings, requireAdmin } from '$lib/server/settings';
+import { updateSettings } from '#lib/server/config-service.ts';
+import { loadConfig } from '#lib/server/config.ts';
+import { publicSettings, requireAdmin } from '#lib/server/settings.ts';
 
 export const GET: RequestHandler = (event) => {
 	requireAdmin(event);

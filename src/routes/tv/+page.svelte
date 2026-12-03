@@ -1,14 +1,14 @@
 <script lang="ts">
 	import { untrack } from 'svelte';
 	import { goto } from '$app/navigation';
-	import { redirectIfUnauthorized } from '$lib/client/api';
-	import { detectStandalone } from '$lib/client/install.svelte';
-	import { supernova } from '$lib/client/celebrate';
-	import { getI18n, getLocale } from '$lib/i18n/context';
-	import { listNames } from '$lib/member';
-	import { tvBoard, type NightStanding } from '$lib/standings';
-	import Poster from '$lib/components/Poster.svelte';
-	import Wheel from '$lib/components/Wheel.svelte';
+	import { redirectIfUnauthorized } from '#lib/client/api.ts';
+	import { detectStandalone } from '#lib/client/install.svelte.ts';
+	import { supernova } from '#lib/client/celebrate.ts';
+	import { getI18n, getLocale } from '#lib/i18n/context.ts';
+	import { listNames } from '#lib/member.ts';
+	import { tvBoard, type NightStanding } from '#lib/standings.ts';
+	import Poster from '#lib/components/Poster.svelte';
+	import Wheel from '#lib/components/Wheel.svelte';
 
 	interface WinnerView {
 		id: number;
@@ -361,13 +361,15 @@
 				class="corner tvmode"
 				class:awake
 				onclick={() => (tvMode ? exitTvMode() : void enterTvMode())}
-				aria-label={tvMode ? t('tv.exitFullscreen') : t('tv.enterFullscreen')}>⛶</button
+				aria-label={tvMode ? t('tv.exitFullscreen') : t('tv.enterFullscreen')}
 			>
+				⛶
+			</button>
 		{/if}
 		{#if breakoutVisible}
-			<button class="corner breakout" class:awake onclick={openInBrowser} aria-label={t('tv.openInBrowser')}
-				><span class="dir-glyph">↗</span></button
-			>
+			<button class="corner breakout" class:awake onclick={openInBrowser} aria-label={t('tv.openInBrowser')}>
+				<span class="dir-glyph">↗</span>
+			</button>
 		{/if}
 	</header>
 
@@ -417,9 +419,9 @@
 						<span class="rank">{i === 0 && uniqueLeader ? '👑' : i + 1}</span>
 						<span class="title"><bdi>{s.title}</bdi></span>
 						{#if waiting}
-							<span class="waitingFor"
-								>{t('evaluation.waitingFor', { names: listNames(data.members, s.blockedBy, locale()) })}</span
-							>
+							<span class="waitingFor">
+								{t('evaluation.waitingFor', { names: listNames(data.members, s.blockedBy, locale()) })}
+							</span>
 						{:else}
 							<span class="tokens">{s.tokens}<span class="unit">🍿</span></span>
 						{/if}

@@ -1,8 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { Translate } from '$lib/i18n/translate';
+import type { Translate } from '#lib/i18n/translate.ts';
 
 const navigation = vi.hoisted(() => ({
-	invalidateAll: vi.fn()
+	refreshAll: vi.fn()
 }));
 
 vi.mock('$app/navigation', () => navigation);
@@ -15,7 +15,7 @@ const t: Translate = (key, params) => {
 };
 
 beforeEach(() => {
-	navigation.invalidateAll.mockReset();
+	navigation.refreshAll.mockReset();
 });
 
 afterEach(() => {
@@ -62,7 +62,21 @@ describe('call()', () => {
 			headers: { 'Content-Type': 'application/json' },
 			body: JSON.stringify({ title: 'Arrival' })
 		});
-		expect(navigation.invalidateAll).toHaveBeenCalledOnce();
+		expect(navigation.refreshAll).toHaveBeenCalledOnce();
+	});
+
+	// Without the header SvelteKit counts the request as a form submission and
+	// rejects it on every installation it wrongly believes to be on https.
+	it('names a content type even without a body', async () => {
+		const fetchMock = vi.fn().mockResolvedValue(new Response('{}', { status: 200 }));
+		vi.stubGlobal('fetch', fetchMock);
+
+		await call('/api/movies/1', { method: 'DELETE' });
+		expect(fetchMock).toHaveBeenCalledWith('/api/movies/1', {
+			method: 'DELETE',
+			headers: { 'Content-Type': 'application/json' },
+			body: undefined
+		});
 	});
 
 	it('supports read requests without refreshing page data', async () => {
@@ -78,7 +92,7 @@ describe('call()', () => {
 			headers: undefined,
 			body: undefined
 		});
-		expect(navigation.invalidateAll).not.toHaveBeenCalled();
+		expect(navigation.refreshAll).not.toHaveBeenCalled();
 	});
 
 	it('redirects an expired session before reading the response body', async () => {
@@ -88,7 +102,7 @@ describe('call()', () => {
 
 		await expect(call('/api/stake')).resolves.toEqual({ ok: false, errorKey: 'auth.required' });
 		expect(assign).toHaveBeenCalledWith('/pin');
-		expect(navigation.invalidateAll).not.toHaveBeenCalled();
+		expect(navigation.refreshAll).not.toHaveBeenCalled();
 	});
 
 	it('preserves a useful server error and its diagnostic fields', async () => {
@@ -110,7 +124,7 @@ describe('call()', () => {
 			reference: '89abcdef',
 			keyProblem: true
 		});
-		expect(navigation.invalidateAll).not.toHaveBeenCalled();
+		expect(navigation.refreshAll).not.toHaveBeenCalled();
 	});
 
 	it('uses a safe generic error for a broken non-JSON answer', async () => {
@@ -127,6 +141,6 @@ describe('call()', () => {
 		vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new TypeError('connection refused')));
 
 		await expect(call('/api/movies')).resolves.toEqual({ ok: false, errorKey: 'error.offline' });
-		expect(navigation.invalidateAll).not.toHaveBeenCalled();
+		expect(navigation.refreshAll).not.toHaveBeenCalled();
 	});
 });

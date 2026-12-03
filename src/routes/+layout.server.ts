@@ -1,8 +1,8 @@
 import type { LayoutServerLoad } from './$types';
-import { isLocale, LANG_COOKIE } from '$lib/i18n/locales';
-import { DEFAULT_TITLE } from '$lib/server/config';
-import { getBalance, getPlaced } from '$lib/server/game';
-import { balances, winnerMovie } from '$lib/server/views';
+import { isLocale, LANG_COOKIE } from '#lib/i18n/locales.ts';
+import { DEFAULT_TITLE } from '#lib/server/config.ts';
+import { getBalance, getPlaced } from '#lib/server/game.ts';
+import { balances, winnerMovie } from '#lib/server/views.ts';
 
 export const load: LayoutServerLoad = async ({ cookies, locals }) => {
 	// What this device chose for itself, or null for "follow the instance". The

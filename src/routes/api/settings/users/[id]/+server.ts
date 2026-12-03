@@ -1,14 +1,14 @@
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { AUTH_COOKIE, hashPin, userCookieValue } from '$lib/server/auth';
-import { replaceUsers, storedUsers } from '$lib/server/config-service';
+import { AUTH_COOKIE, hashPin, userCookieValue } from '#lib/server/auth.ts';
+import { replaceUsers, storedUsers } from '#lib/server/config-service.ts';
 import {
 	hasUsableAdmin,
 	loginIdentifierTaken,
 	requireAdmin,
 	wouldLockOutCurrentAdmin
-} from '$lib/server/settings';
-import { authCookie } from '$lib/server/cookies';
+} from '#lib/server/settings.ts';
+import { authCookie } from '#lib/server/cookies.ts';
 
 export const PUT: RequestHandler = async (event) => {
 	requireAdmin(event);

@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { invalidateAll } from '$app/navigation';
-	import { getI18n } from '$lib/i18n/context';
-	import { LOCALES, LOCALE_NAMES } from '$lib/i18n/locales';
+	import { refreshAll } from '$app/navigation';
+	import { getI18n } from '#lib/i18n/context.ts';
+	import { LOCALES, LOCALE_NAMES } from '#lib/i18n/locales.ts';
 
 	// Per-device language choice. It sits on "more" and on the PIN page: someone
 	// who cannot read the interface would otherwise never get as far as "more".
@@ -42,7 +42,7 @@
 			if (!res.ok) throw new Error(`/api/language answered with ${res.status}`);
 			// The server renders the page again in the new language; a second copy
 			// of that state in the client would only be a second truth.
-			await invalidateAll();
+			await refreshAll();
 		} catch {
 			failed = true;
 			select.value = appliedValue();

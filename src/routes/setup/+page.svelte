@@ -1,10 +1,10 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
 	import { untrack } from 'svelte';
-	import { getI18n } from '$lib/i18n/context';
-	import { formatLocale } from '$lib/i18n/locales';
-	import { splitList } from '$lib/list';
-	import LanguageSwitch from '$lib/components/LanguageSwitch.svelte';
+	import { getI18n } from '#lib/i18n/context.ts';
+	import { formatLocale } from '#lib/i18n/locales.ts';
+	import { splitList } from '#lib/list.ts';
+	import LanguageSwitch from '#lib/components/LanguageSwitch.svelte';
 
 	const t = getI18n();
 	let { data } = $props();
@@ -203,7 +203,7 @@
 				})
 			});
 			const body = await response.json().catch(() => ({}));
-			if (response.ok) return goto('/', { invalidateAll: true });
+			if (response.ok) return goto('/', { refreshAll: true });
 			error = body.error ?? t('setup.failed');
 		} catch {
 			error = t('error.offline');
@@ -232,16 +232,16 @@
 			<fieldset>
 				<legend><span>01</span>{t('setup.family')}</legend>
 				<div class="form-grid two">
-					<label
-						>{t('settings.instanceName')}<input
+					<label>
+						{t('settings.instanceName')}<input
 							id="setup-instance-name"
 							bind:value={title}
 							dir="auto"
 							maxlength="80"
-						/></label
-					>
-					<label
-						>{t('setup.familyPin')}<input
+						/>
+					</label>
+					<label>
+						{t('setup.familyPin')}<input
 							id="setup-family-pin"
 							value={pin}
 							oninput={pinInput}
@@ -251,10 +251,10 @@
 							autocomplete="new-password"
 							aria-describedby="family-pin-hint setup-error"
 							aria-invalid={error === t('settings.errorPin')}
-						/></label
-					>
-					<label
-						>{t('settings.confirmPin')}<input
+						/>
+					</label>
+					<label>
+						{t('settings.confirmPin')}<input
 							id="setup-confirm-pin"
 							value={confirmPin}
 							oninput={(event) => pinInput(event, true)}
@@ -264,8 +264,8 @@
 							autocomplete="new-password"
 							aria-describedby="family-pin-hint setup-error"
 							aria-invalid={error === t('settings.errorPinMismatch')}
-						/></label
-					>
+						/>
+					</label>
 				</div>
 				<p class="hint" id="family-pin-hint">{t('setup.pinHint')}</p>
 				{#if error === t('settings.errorPin') || error === t('settings.errorPinMismatch')}
@@ -278,8 +278,8 @@
 				<p class="hint">{t('setup.membersHint')}</p>
 				{#each members as _, index (index)}
 					<div class="member-row">
-						<label
-							>{t('setup.memberName')}
+						<label>
+							{t('setup.memberName')}
 							<input
 								bind:value={members[index]}
 								dir="auto"
@@ -291,15 +291,17 @@
 									)}
 								minlength="2"
 								maxlength="80"
-							/></label
-						>
+							/>
+						</label>
 						{#if members.length > 1}
 							<button
 								type="button"
 								class="remove"
 								aria-label={t('setup.removeMember')}
-								onclick={() => removeMember(index)}>×</button
+								onclick={() => removeMember(index)}
 							>
+								×
+							</button>
 						{/if}
 					</div>
 				{/each}
@@ -313,44 +315,44 @@
 					{#if data.tmdbConfigured}
 						<p class="configured">✓ {t('setup.tmdbConfigured')}</p>
 					{:else}
-						<label
-							>{t('setup.tmdbKey')}<input
+						<label>
+							{t('setup.tmdbKey')}<input
 								id="setup-tmdb-key"
 								bind:value={tmdbApiKey}
 								type="password"
 								autocomplete="off"
 								spellcheck="false"
-							/></label
-						>
+							/>
+						</label>
 					{/if}
 					{#if data.omdbConfigured}
 						<p class="configured">✓ {t('setup.omdbConfigured')}</p>
 					{:else}
-						<label
-							>{t('setup.omdbKey')} <span class="optional">{t('setup.optional')}</span><input
+						<label>
+							{t('setup.omdbKey')} <span class="optional">{t('setup.optional')}</span><input
 								id="setup-omdb-key"
 								bind:value={omdbApiKey}
 								type="password"
 								autocomplete="off"
 								spellcheck="false"
-							/></label
-						>
+							/>
+						</label>
 					{/if}
 				</div>
 				<p class="key-links">
-					<a href="https://www.themoviedb.org/settings/api" target="_blank" rel="noreferrer"
-						>{t('setup.getTmdbKey')} <span class="dir-glyph">↗</span></a
-					>
-					<a href="https://www.omdbapi.com/apikey.aspx" target="_blank" rel="noreferrer"
-						>{t('setup.getOmdbKey')} <span class="dir-glyph">↗</span></a
-					>
+					<a href="https://www.themoviedb.org/settings/api" target="_blank" rel="noreferrer">
+						{t('setup.getTmdbKey')} <span class="dir-glyph">↗</span>
+					</a>
+					<a href="https://www.omdbapi.com/apikey.aspx" target="_blank" rel="noreferrer">
+						{t('setup.getOmdbKey')} <span class="dir-glyph">↗</span>
+					</a>
 				</p>
 				<hr />
 				<section class="rule-group" aria-labelledby="movie-language-heading">
 					<h3 id="movie-language-heading">{t('setup.movieLanguages')}</h3>
 					<div class="form-grid two language-grid">
-						<label
-							>{t('setup.movieLanguage')}<select
+						<label>
+							{t('setup.movieLanguage')}<select
 								id="setup-movie-language"
 								bind:value={movieLanguage}
 								onchange={() => (touched.movie = true)}
@@ -358,29 +360,29 @@
 								<option value="latin">{t('setup.movieLanguageLatin')}</option>
 								<option value="original">{t('setup.movieLanguageOriginal')}</option>
 								{#each movieLanguages as [value, label] (value)}<option {value}>{label}</option>{/each}
-							</select></label
-						>
-						<label class:inactive={movieLanguage !== 'latin'}
-							>{t('setup.movieFallbackLanguage')}<select
+							</select>
+						</label>
+						<label class:inactive={movieLanguage !== 'latin'}>
+							{t('setup.movieFallbackLanguage')}<select
 								bind:value={movieFallbackLanguage}
 								onchange={() => (touched.fallback = true)}
 								disabled={movieLanguage !== 'latin'}
 							>
 								{#each movieLanguages as [value, label] (value)}<option {value}>{label}</option>{/each}
-							</select></label
-						>
+							</select>
+						</label>
 						<label>
 							{t('setup.certificationCountry')}
 							<select bind:value={certificationCountry} onchange={() => (touched.country = true)}>
 								{#each countries as [value, label] (value)}<option {value}>{label}</option>{/each}
 							</select>
 						</label>
-						<label
-							>{t('setup.trailerLanguages')}<input
+						<label>
+							{t('setup.trailerLanguages')}<input
 								bind:value={trailerLanguages}
 								oninput={() => (touched.trailers = true)}
-							/></label
-						>
+							/>
+						</label>
 					</div>
 					<p class="hint">{t('setup.movieLanguagesHint')}</p>
 				</section>
@@ -391,17 +393,12 @@
 				<section class="rule-group" aria-labelledby="rules-votes">
 					<h3 id="rules-votes">{t('setup.rulesVotes')}</h3>
 					<div class="form-grid three">
-						<label
-							>{t('setup.startTokens')}<input bind:value={tokenStart} type="number" min="0" max="99" /></label
-						>
-						<label
-							>{t('setup.tokensPerCredit')}<input
-								bind:value={tokenAmount}
-								type="number"
-								min="1"
-								max="99"
-							/></label
-						>
+						<label>
+							{t('setup.startTokens')}<input bind:value={tokenStart} type="number" min="0" max="99" />
+						</label>
+						<label>
+							{t('setup.tokensPerCredit')}<input bind:value={tokenAmount} type="number" min="1" max="99" />
+						</label>
 						<label>{t('setup.tokenCap')}<input bind:value={tokenCap} type="number" min="1" max="99" /></label>
 					</div>
 				</section>
@@ -409,21 +406,20 @@
 				<section class="rule-group" aria-labelledby="rules-schedule">
 					<h3 id="rules-schedule">{t('setup.rulesSchedule')}</h3>
 					<div class="form-grid three">
-						<label
-							>{t('setup.creditDay')}<select bind:value={tokenWeekday}
-								>{#each weekdays as weekday, index (index)}<option value={index}>{weekday}</option
-									>{/each}</select
-							></label
-						>
-						<label
-							>{t('setup.creditHour')}<input bind:value={tokenHour} type="number" min="0" max="23" /></label
-						>
+						<label>
+							{t('setup.creditDay')}<select bind:value={tokenWeekday}>
+								{#each weekdays as weekday, index (index)}<option value={index}>{weekday}</option>{/each}
+							</select>
+						</label>
+						<label>
+							{t('setup.creditHour')}<input bind:value={tokenHour} type="number" min="0" max="23" />
+						</label>
 						<label>
 							{t('settings.timezone')}
 							<select bind:value={timezone}>
-								{#each timezones as item (item.zone)}<option value={item.zone}
-										>({item.offset}) {item.zone}</option
-									>{/each}
+								{#each timezones as item (item.zone)}<option value={item.zone}>
+										({item.offset}) {item.zone}
+									</option>{/each}
 							</select>
 						</label>
 					</div>
@@ -439,9 +435,9 @@
 			{#if error && error !== t('settings.errorPin') && error !== t('settings.errorPinMismatch')}
 				<p class="inline-error" role="alert">{error}</p>
 			{/if}
-			<button class="btn" disabled={busy}
-				>{busy ? '…' : t('setup.complete')} <span class="dir-glyph">→</span></button
-			>
+			<button class="btn" disabled={busy}>
+				{busy ? '…' : t('setup.complete')} <span class="dir-glyph">→</span>
+			</button>
 		</form>
 	</main>
 </div>

@@ -1,6 +1,6 @@
-import { invalidateAll } from '$app/navigation';
-import type { MessageKey } from '$lib/i18n/catalogues';
-import type { Translate } from '$lib/i18n/translate';
+import { refreshAll } from '$app/navigation';
+import type { MessageKey } from '#lib/i18n/catalogues.ts';
+import type { Translate } from '#lib/i18n/translate.ts';
 
 export interface ApiResult<T = Record<string, unknown>> {
 	ok: boolean;
@@ -30,9 +30,13 @@ export async function call<T = Record<string, unknown>>(
 	options: { method?: string; body?: unknown; refresh?: boolean; signal?: AbortSignal } = {}
 ): Promise<ApiResult<T>> {
 	try {
+		const method = options.method ?? 'POST';
 		const res = await fetch(url, {
-			method: options.method ?? 'POST',
-			headers: options.body !== undefined ? { 'Content-Type': 'application/json' } : undefined,
+			method,
+			// Sent even without a body: SvelteKit treats a mutating request without a
+			// content type as a form submission and checks its origin. That check fails
+			// on plain HTTP, where adapter-node assumes https for its own address.
+			headers: method === 'GET' ? undefined : { 'Content-Type': 'application/json' },
 			body: options.body !== undefined ? JSON.stringify(options.body) : undefined,
 			// For callers that must not hang: an aborted fetch throws and lands in the
 			// catch below as `error.offline`, which is what a timeout amounts to.
@@ -53,7 +57,7 @@ export async function call<T = Record<string, unknown>>(
 				? { ok: false, error: data.error, reference, keyProblem: data.keyProblem === true }
 				: { ok: false, errorKey: 'error.unexpected', reference };
 		}
-		if (options.refresh !== false) await invalidateAll();
+		if (options.refresh !== false) await refreshAll();
 		return { ok: true, data };
 	} catch {
 		return { ok: false, errorKey: 'error.offline' };

@@ -1,10 +1,10 @@
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { handled, requestJsonObject, requirePerson } from '$lib/server/api';
-import { findDuplicates, RuleError } from '$lib/server/game';
-import { fetchDetails } from '$lib/server/tmdb';
-import { keyProblem } from '$lib/server/keys';
-import { log } from '$lib/server/log';
+import { handled, requestJsonObject, requirePerson } from '#lib/server/api.ts';
+import { findDuplicates, RuleError } from '#lib/server/game.ts';
+import { fetchDetails } from '#lib/server/tmdb.ts';
+import { keyProblem } from '#lib/server/keys.ts';
+import { log } from '#lib/server/log.ts';
 
 /** Duplicate hint before adding. */
 export const GET: RequestHandler = async ({ url, locals }) => {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { translator } from '$lib/i18n/translate';
+import { translator } from '#lib/i18n/translate.ts';
 import { hasUsableAdmin, loginIdentifierTaken, requireAdmin, wouldLockOutCurrentAdmin } from './settings';
 
 describe('settings authorization and identities', () => {
@@ -7,7 +7,10 @@ describe('settings authorization and identities', () => {
 		expect(() =>
 			requireAdmin({ locals: { user: { id: 'alice', role: 'user' }, t: translator('de') } } as never)
 		).toThrow(
-			expect.objectContaining({ status: 403, body: { message: 'Administratorzugriff erforderlich.' } })
+			expect.objectContaining({
+				status: 403,
+				body: { status: 403, message: 'Administratorzugriff erforderlich.' }
+			})
 		);
 	});
 

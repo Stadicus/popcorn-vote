@@ -1,14 +1,14 @@
 <script lang="ts">
 	import { untrack } from 'svelte';
 	import { flip } from 'svelte/animate';
-	import { browser } from '$app/environment';
-	import { call, errorText } from '$lib/client/api';
-	import { supernova, SUPERNOVA_MS } from '$lib/client/celebrate';
-	import { getI18n } from '$lib/i18n/context';
-	import PersonBadge from '$lib/components/PersonBadge.svelte';
-	import { unknownMember, type Member } from '$lib/member';
-	import Poster from '$lib/components/Poster.svelte';
-	import Toast from '$lib/components/Toast.svelte';
+	import { browser } from '$app/env';
+	import { call, errorText } from '#lib/client/api.ts';
+	import { supernova, SUPERNOVA_MS } from '#lib/client/celebrate.ts';
+	import { getI18n } from '#lib/i18n/context.ts';
+	import PersonBadge from '#lib/components/PersonBadge.svelte';
+	import { unknownMember, type Member } from '#lib/member.ts';
+	import Poster from '#lib/components/Poster.svelte';
+	import Toast from '#lib/components/Toast.svelte';
 
 	let { data } = $props();
 
@@ -188,15 +188,19 @@
 						class="round"
 						disabled={busy || myStake(movie) === 0}
 						onclick={() => vote(movie.id, -1)}
-						aria-label={t('list.removeToken', { title: movie.title })}>−</button
+						aria-label={t('list.removeToken', { title: movie.title })}
 					>
+						−
+					</button>
 					<span class="mine" class:none={myStake(movie) === 0}>{myStake(movie)}</span>
 					<button
 						class="round plus"
 						disabled={busy || data.balance < 1}
 						onclick={() => vote(movie.id, 1)}
-						aria-label={t('list.addToken', { title: movie.title })}>+</button
+						aria-label={t('list.addToken', { title: movie.title })}
 					>
+						+
+					</button>
 				</div>
 			</div>
 		{/each}

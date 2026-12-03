@@ -1,7 +1,7 @@
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { LANG_COOKIE, parseLocale } from '$lib/i18n/locales';
-import { deviceCookie } from '$lib/server/cookies';
+import { LANG_COOKIE, parseLocale } from '#lib/i18n/locales.ts';
+import { deviceCookie } from '#lib/server/cookies.ts';
 
 /**
  * Sets the interface language for this device.

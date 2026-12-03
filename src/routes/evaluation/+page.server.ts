@@ -1,6 +1,6 @@
 import type { PageServerLoad } from './$types';
-import { tonightAbsent } from '$lib/server/tonight';
-import { listMovies, winnerMovie } from '$lib/server/views';
+import { tonightAbsent } from '#lib/server/tonight.ts';
+import { listMovies, winnerMovie } from '#lib/server/views.ts';
 
 export const load: PageServerLoad = async ({ locals }) => {
 	return {

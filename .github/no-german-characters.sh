@@ -15,7 +15,7 @@ set -euo pipefail
 # Source code and English documentation. Translation catalogues are excluded.
 roots=(
 src e2e static .github docs
-svelte.config.js vite.config.ts playwright.config.ts eslint.config.js tsconfig.json
+vite.config.ts playwright.config.ts eslint.config.js tsconfig.json
 .gitattributes .prettierignore
 README.md CHANGELOG.md SPECIFICATION.md DOCUMENTATION.md SECURITY.md CONTRIBUTING.md
 CODE_OF_CONDUCT.md

@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
-	import LanguageSwitch from '$lib/components/LanguageSwitch.svelte';
-	import { getI18n } from '$lib/i18n/context';
+	import LanguageSwitch from '#lib/components/LanguageSwitch.svelte';
+	import { getI18n } from '#lib/i18n/context.ts';
 
 	let { data } = $props();
 
@@ -93,7 +93,7 @@
 			});
 			const body = await res.json().catch(() => ({}));
 			if (res.ok) {
-				await goto('/', { invalidateAll: true });
+				await goto('/', { refreshAll: true });
 				return;
 			}
 			error = body.error ?? t('pin.failed');
