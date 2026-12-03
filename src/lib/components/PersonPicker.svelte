@@ -69,7 +69,7 @@
 		{#each members as m (m.id)}
 			<button class="person" onclick={() => choose(m.id)}>
 				<PersonBadge member={m} size="large" />
-				<span class="pname" dir="auto">{m.name}</span>
+				<span class="pname"><bdi>{m.name}</bdi></span>
 				<span class="tokens" title={t('person.freeTokens', { name: m.name, n: balances[m.id] ?? 0 })}>
 					{balances[m.id] ?? 0}&thinsp;🍿
 				</span>

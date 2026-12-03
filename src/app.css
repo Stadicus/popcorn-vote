@@ -101,6 +101,12 @@ select {
 	width: 100%;
 }
 
+/* An empty `dir="auto"` field resolves to left-to-right. Until something is
+   typed, the placeholder belongs to the interface and follows the page. */
+input:placeholder-shown {
+	direction: inherit;
+}
+
 input:focus,
 textarea:focus {
 	outline: 2px solid var(--accent);

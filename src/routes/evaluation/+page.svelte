@@ -276,7 +276,7 @@
 				{@const waiting = s.blockedBy.length > 0}
 				{@const leads = !waiting && s.tokens > 0 && s.tokens === highestCount}
 				<li class:leading={leads} class:noTokens={s.tokens === 0 && !waiting} class:blocked={waiting}>
-					<a href="/movie/{s.movieId}" dir="auto">{s.title}</a>
+					<a href="/movie/{s.movieId}"><bdi>{s.title}</bdi></a>
 					{#if leads}<span class="sr-only">{t('evaluation.leading')}</span>{/if}
 					{#if waiting}
 						<span class="waiting">{t('evaluation.waitingFor', { names: names(s.blockedBy) })}</span>
@@ -375,6 +375,10 @@
 	.board li.leading {
 		background: rgb(var(--gold-rgb) / 0.14);
 		box-shadow: inset 2px 0 0 rgb(var(--gold-rgb) / 0.9);
+	}
+
+	.board li.leading:dir(rtl) {
+		box-shadow: inset -2px 0 0 rgb(var(--gold-rgb) / 0.9);
 	}
 
 	.board li.leading a {

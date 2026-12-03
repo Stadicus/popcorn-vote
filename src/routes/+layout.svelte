@@ -155,7 +155,8 @@
 		background: var(--card);
 		border: 1px solid var(--line);
 		border-radius: 999px;
-		padding: 0.25rem 0.6rem 0.25rem 0.3rem;
+		padding-block: 0.25rem;
+		padding-inline: 0.3rem 0.6rem;
 	}
 
 	.name {
