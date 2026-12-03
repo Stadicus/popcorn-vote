@@ -27,7 +27,7 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - uses: github/codeql-action/init@913e1bb775545322a3613f16c3483c0ac3050da5 # v4
+      - uses: github/codeql-action/init@59eef11129f86847cb3154fdca26c7105232bcce # v4
         with:
           languages: javascript-typescript
           config-file: ./.github/codeql/codeql-config.yml
